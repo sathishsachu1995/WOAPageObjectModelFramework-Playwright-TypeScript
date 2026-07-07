@@ -1,8 +1,8 @@
 [
   {
-    "testTitle": "TC0001 Testing Domestic shipment 1 piece",
+    "testTitle": "TC0001 Testing Aramex Domestic shipment 1 piece",
     "serviceType": "parcel",
-    "serviceName": "Premium Air Freight",
+    "serviceName": "Aramex : Parcel",
     "packageType": "parcel",
     "fromPostCode": "3000",
     "fromState": "Victoria",
@@ -92,9 +92,9 @@
   },
 
   {
-    "testTitle": "TC0002 Testing Domestic shipment 2 piece",
+    "testTitle": "TC0002 Testing Aramex Domestic shipment 2 piece",
     "serviceType": "parcel",
-    "serviceName": "Premium Air Freight",
+    "serviceName": "Aramex : Parcel",
     "packageType": "parcel",
     "fromPostCode": "3000",
     "fromState": "Victoria",

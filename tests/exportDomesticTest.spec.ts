@@ -8,7 +8,9 @@ import { TrackingHistoryPage } from "../Pages/TrackingHistoryPage";
 //import exportData from "../Test-data/exportPagePremiumTestData.json";
 //import exportData from "../Test-data/exportPageRoadExpressTestData.json"
 //import exportData from "../Test-data/roadExpressTestData.json"
-import exportData from "../Test-data/exportPageMaximumAllowedWOA.json";
+//import exportData from "../Test-data/exportPageMaximumAllowedWOA.json";
+import exportData from "../Test-data/startrackregression.json"
+
 
 for(const exportPage of exportData){
 test.setTimeout(1200000)
@@ -64,11 +66,11 @@ test(`The testcase ID ${exportPage.testTitle}`,async ({page,context}) => {
     await exportDomestic.chooseMultipleItems(exportPage.count)
     await exportDomestic.clickingQuoteButton()
     await exportDomestic.exportPageSpinner()
-    //await exportDomestic.gettingRatesOrErrorMessage()
+    await exportDomestic.gettingRatesOrErrorMessage()
     //await exportDomestic.validatingMHFeeST(exportPage.manualHandlingCharge)
-    await exportDomestic.validatingOversizeFeeST(exportPage.oversizeCharges,exportPage.manualHandlingCharge)
+    //await exportDomestic.validatingOversizeFeeST(exportPage.oversizeCharges,exportPage.manualHandlingCharge)
     await exportDomestic.clickingOKButton()
-    /*await exportDomestic.clickingNextButton()
+    await exportDomestic.clickingNextButton()
     await exportDomestic.exportPageSpinner()
     await collectionOption.clickingDropAtDepot()
     //await collectionOption.clickingScheduleACollection(exportPage.date,exportPage.parcelReadyFrom,exportPage.latestPickupTime,exportPage.pickupLocation,exportPage.locationDescription)
@@ -96,6 +98,6 @@ test(`The testcase ID ${exportPage.testTitle}`,async ({page,context}) => {
     await trackingHistory.clickShippingDocument([exportPage.labelUrl,trackingNumber],exportPage.receiptUrl,exportPage.manifestUrl,exportPage.mailTo,exportPage.starTrackManifest,exportPage.filterBy,exportPage.commercialInvoiceUrl,exportPage.commercialInvoiceLogoUrl)
     await page.waitForTimeout(4000)
     await trackingHistory.clickingVoidButton()
-    await page.waitForTimeout(3000)*/
+    await page.waitForTimeout(3000)
 
 })}

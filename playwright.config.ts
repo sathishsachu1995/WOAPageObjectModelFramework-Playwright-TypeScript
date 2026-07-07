@@ -1,3 +1,5 @@
+/// <reference types="node" />
+
 import { defineConfig, devices } from '@playwright/test';
 import { OrtoniReportConfig } from "ortoni-report";
 
@@ -17,14 +19,14 @@ const reportConfig: OrtoniReportConfig = {
   base64Image: false,
   stdIO: false,
   preferredTheme: "light",
-  meta: {
+  /*meta: {
     project: "Playwright",
     version: "3.0.0",
     description: "Playwright test report",
     testCycle: "1",
     release: "1.0.0",
     platform: "Windows",
-  },
+  },*/
 };
 
 /**
@@ -135,4 +137,5 @@ export default defineConfig({
   //   url: 'http://127.0.0.1:3000',
   //   reuseExistingServer: !process.env.CI,
   // },
+  
 });

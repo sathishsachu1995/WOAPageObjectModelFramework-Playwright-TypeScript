@@ -103,6 +103,14 @@ export class QuickQuoteRatesPage extends PlaywrightWrapper{
             console.log(`The Machship PFL Parcel rates we are getting : ${machshipPFLParcelRates}`);
             await this.clickButton(`//p[text()='Parcel Freight Logistics : PARCEL']/following::button[1]`,`Book now`,`Button`)
         }
+        else if (serviceType == `parcel` && machshipCarrier == `Aramex : Parcel`)
+        {
+            const serviceName = await this.getInnerText(`//p[text()='Aramex : Parcel']`)
+            console.log(`Service name : ${serviceName}`);
+            const machshipAramexParcelRates = await this.getInnerText(`//p[text()='Aramex : Parcel']//following::div[@class= 'box-white-section'][1]`)
+            console.log(`The Machship Aramex Parcel rates we are getting : ${machshipAramexParcelRates}`);
+            await this.clickButton(`//p[text()='Aramex : Parcel']/following::button[1]`,`Book now`,`Button`)
+        }
         else if (serviceType == `parcel` && machshipCarrier == `Desingner Transport`)
         {
             const serviceName = await this.getInnerText(`//p[text()='Designer Transport : DTx']`)

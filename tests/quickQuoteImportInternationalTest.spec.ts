@@ -73,11 +73,11 @@ test(`The test title ${quickQuoteTestData.testTitle}`, async ({page,context}) =>
     await exportPage.choosingOriginCountry(quickQuoteTestData.originCountry)              //This method will choose the origin country from the dropdown
     await exportPage.clickingTransitInsurance(quickQuoteTestData.insurance)               //This method will click transit insurance radio button 'Yes' or 'No'
     //await exportPage.enteringDangerousGoods(quickQuoteTestData.uNNNumber,quickQuoteTestData.dgPackageType,quickQuoteTestData.dgPackageGroup)
-    await exportPage.choosingCurrencyType(quickQuoteTestData.currency)
-    await exportPage.enteringCustomValue(quickQuoteTestData.customValue)
-    await exportPage.clickingCopytoAllIcon()
-    await exportPage.clickingQuoteButton()
-    await exportPage.exportPageSpinner()
+    await exportPage.choosingCurrencyType(quickQuoteTestData.currency)                    //This method will choose the currency type
+    await exportPage.enteringCustomValue(quickQuoteTestData.customValue)                  //This method will enter the custom value for the shipment
+    await exportPage.clickingCopytoAllIcon()                                              //This method is used to copy the first record values and paste it in all below records
+    await exportPage.clickingQuoteButton()                                                //This method is used to click the quote button 
+    await exportPage.exportPageSpinner()                                                  //This method will wait till the export page spinner disappear  
     await exportPage.gettingRatesOrErrorMessage()
     await exportPage.clickingOKButton()
     await exportPage.clickingNextButton()

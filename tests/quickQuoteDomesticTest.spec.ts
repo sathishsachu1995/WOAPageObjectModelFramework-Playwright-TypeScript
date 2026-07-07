@@ -54,7 +54,7 @@ test(`The test tile ${quickQuoteData.testTitle}`,async ({page,context}) => {
     //await quickQuoteRate.testingMHFee(quickQuoteData.serviceType,quickQuoteData.serviceName,quickQuoteData.quickQuoteMHCharge)    //Testing startrack manual handling fee
     //await quickQuoteRate.testingOversizeFee(quickQuoteData.serviceType,quickQuoteData.serviceName,quickQuoteData.quickQuoteMHCharge,quickQuoteData.quickQuoteOversizeFee)
     //await quickQuoteRate.testingTailGateCharges(quickQuoteData.tailGateCollectionCharge,quickQuoteData.tailGateDeliveryCharge)      //Testing TNT tailgate fee
-    await quickQuoteRate.choosingStarTrackCarrier(quickQuoteData.serviceType,quickQuoteData.serviceName)
+    await quickQuoteRate.choosingMachshipCarrier(quickQuoteData.serviceType,quickQuoteData.serviceName)
     await quickQuoteRate.quickQuoteRatePageSpinner()
     await page.waitForTimeout(6000)
     await exportPage.enteringCollectionCompanyName(quickQuoteData.collectionCompany)
@@ -88,7 +88,7 @@ test(`The test tile ${quickQuoteData.testTitle}`,async ({page,context}) => {
     const trackingNumber = await lablesAndShippingDocs.gettingTrackingNo()
     await lablesAndShippingDocs.gettingFromAddress()
     await lablesAndShippingDocs.gettingToAddress()
-    /*await lablesAndShippingDocs.clickingViewAndPrintlabel([quickQuoteData.labelUrl,trackingNumber])
+    await lablesAndShippingDocs.clickingViewAndPrintlabel([quickQuoteData.labelUrl,trackingNumber])
     await page.waitForTimeout(3000)
     await lablesAndShippingDocs.clickingViewReceipt(quickQuoteData.receiptUrl)
     await lablesAndShippingDocs.labelsAndDocumentsPageSpinner()
@@ -103,5 +103,5 @@ test(`The test tile ${quickQuoteData.testTitle}`,async ({page,context}) => {
     await trackingHistory.clickShippingDocument([quickQuoteData.labelUrl,trackingNumber],quickQuoteData.receiptUrl,quickQuoteData.manifestUrl,quickQuoteData.mailTo,quickQuoteData.starTrackManifest,quickQuoteData.filterBy,quickQuoteData.commercialInvoiceUrl,quickQuoteData.commercialInvoiceLogoUrl)
     await page.waitForTimeout(6000)
     await trackingHistory.clickingVoidButton()
-    await page.waitForTimeout(3000)*/
+    await page.waitForTimeout(3000)
 })}
