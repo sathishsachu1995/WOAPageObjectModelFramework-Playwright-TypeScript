@@ -1,6 +1,6 @@
 // creating LoginPage class for to login to the shopify shopping cart
 
-import { Page,BrowserContext } from "@playwright/test";            // importing page and browser context fixture from playwright/test module
+import { Page,BrowserContext} from "@playwright/test";            // importing page and browser context fixture from playwright/test module
 import { PlaywrightWrapper } from "../Utils/playwright";           // importing PlaywrightWrapper class from the Utils folder
 import { UrlConstants } from "../Constants/urlConstants";          // importing Enum name -->UrlConstants from the Constants folder
 
@@ -8,10 +8,9 @@ export class ShopifyLoginPage extends PlaywrightWrapper{     // creating class c
     
     static shopifyLoginPageUrl = UrlConstants.shopifyUrl      // calling Enum string shopifyUrl and store it in a static variable so that we can call this shopifyLoginPageUrl with class name ShopifyLoginPage
     
-    constructor(page:Page,context: BrowserContext){   // Creating constructor for the curren class and passing page and context as a argument.. while creating object for this ShopifyLoginPage class page and context value will be initialized
-        super(page,context)                         /* Calling parent class constructor using Super() keyword to ovveride its properties while creating object for ShopifyLoginPage we have to pass Page and Context argument value and 
+    constructor(page:Page, launchPersistentContext: BrowserContext){   // Creating constructor for the curren class and passing page and context as a argument.. while creating object for this ShopifyLoginPage class page and context value will be initialized
+        super(page,launchPersistentContext)                         /* Calling parent class constructor using Super() keyword to ovveride its properties while creating object for ShopifyLoginPage we have to pass Page and Context argument value and 
                                                          it will go to parent class constructor and page,context will be initialized and those page and context will be passed to this current ShopifyLoginPage class */
-
     }
 
     // For below method's value's will be implementing from JSON file

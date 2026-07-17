@@ -88,7 +88,6 @@ export default defineConfig({
         launchOptions: {
           slowMo: 800,
           args: ["--start-maximized", "--disable-web-security",]
-
         }
 
       }

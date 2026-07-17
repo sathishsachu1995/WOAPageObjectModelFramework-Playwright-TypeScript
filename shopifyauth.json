@@ -2,103 +2,115 @@
   "cookies": [
     {
       "name": "koa.sid",
-      "value": "CR3AhgxX_18uO9ZdqIpnyond7I-QrVKc",
+      "value": "37d90328-6f6d-4bc9-a378-a831a3886cca",
       "domain": "admin.shopify.com",
       "path": "/",
-      "expires": 1777343806.18912,
+      "expires": 1783661826.71032,
       "httpOnly": true,
       "secure": true,
       "sameSite": "Lax"
     },
     {
       "name": "koa.sid.sig",
-      "value": "xEanDpOoNe1HTDXOooDE3BPadpg",
+      "value": "znq6QLvHRR_NqLW1XknehMBC9Eg",
       "domain": "admin.shopify.com",
       "path": "/",
-      "expires": 1777343806.189146,
-      "httpOnly": true,
-      "secure": true,
-      "sameSite": "Lax"
-    },
-    {
-      "name": "_merchant_essential",
-      "value": "%3AAZ3My9pIAAEAjvbHVBzflJR4fB1N81v__nc8K43ZUC4h-z9IJwcl2fHFZ4CK142kOPo-LV9OF0X43jsZzy9-UEoLBfRvDM4gOvzX4nBgRVDiaxrQ4hZbqteS-_GiafigEaQG63T-pp23Ow9_lRn2XDwsK06Q_2bgmONmU-H-39f5h4VgMl1AHEO7J9VkVKLRURKs47VPIeJhTrttcYQ%3A",
-      "domain": ".shopify.com",
-      "path": "/",
-      "expires": 1808793406.935068,
+      "expires": 1783661826.710386,
       "httpOnly": true,
       "secure": true,
       "sameSite": "Lax"
     },
     {
       "name": "_identity_session",
-      "value": "9e7b7609a8d9ce6f02fad6def60d816f",
+      "value": "ff6fc1a1faa771d083522c56c669b66c",
       "domain": "accounts.shopify.com",
       "path": "/",
-      "expires": 1811817456.354097,
+      "expires": 1818135451.983764,
       "httpOnly": true,
       "secure": true,
       "sameSite": "None"
     },
     {
       "name": "__Host-_identity_session_same_site",
-      "value": "9e7b7609a8d9ce6f02fad6def60d816f",
+      "value": "ff6fc1a1faa771d083522c56c669b66c",
       "domain": "accounts.shopify.com",
       "path": "/",
-      "expires": 1811817456.354162,
+      "expires": 1818135451.983903,
       "httpOnly": true,
       "secure": true,
       "sameSite": "Lax"
     },
     {
       "name": "_shopify_essential_",
-      "value": "dd49d62b-bca4-49e0-a352-f21d19ca9ab4",
+      "value": "3f096039-2382-40ea-8d6d-26ac21693505",
       "domain": ".shopify.com",
       "path": "/",
-      "expires": 1808793456.347195,
-      "httpOnly": false,
-      "secure": true,
-      "sameSite": "Lax"
-    },
-    {
-      "name": "_shopify_y",
-      "value": "30705654-cc1e-440f-b8f5-d2d455f328ec",
-      "domain": ".shopify.com",
-      "path": "/",
-      "expires": 1808793456.347245,
-      "httpOnly": false,
-      "secure": true,
-      "sameSite": "Lax"
-    },
-    {
-      "name": "_shopify_s",
-      "value": "90c7c2f6-f781-40e9-90c5-d271da517b89",
-      "domain": ".shopify.com",
-      "path": "/",
-      "expires": 1777259256.347265,
+      "expires": 1815111451.983941,
       "httpOnly": false,
       "secure": true,
       "sameSite": "Lax"
     },
     {
       "name": "__cf_bm",
-      "value": "QV7rhar5dy3ZiS_ecNXjCu1mWx1xw731ulIJOdrFvgs-1777257408-1.0.1.1-8npkpC4G.4fQ2rpg60YYVXaER4cZltKPN5Ad7BfJ9rlJvnBU_7OlG9kGmUomzN3Kax2r8Vc0OXgdWNCfUK4EiubMocMNcakZJ.94Osagp.E",
+      "value": "rKgvM7YqhAraSZ3tZFq_exPiufedETd2cvy6kYVdn98-1783575410.0455627-1.0.1.1-Pdkf_JwM9xUYsghfz8t8WgJEI6QSpaIP6q_DqmIqRYvo_krktFHP1rUroL312VdwvaBhVRjoHnuxlDPpVCKDnvK0HAH8yFnPVnuoxCeo4UYUFK987Z.7ooZsKlu0sNyG",
       "domain": ".hcaptcha.com",
       "path": "/",
-      "expires": 1777259209.037639,
+      "expires": 1783577229.001229,
       "httpOnly": true,
       "secure": true,
       "sameSite": "None"
     },
     {
-      "name": "hmt_id",
-      "value": "e538dd7a-e9ad-47a5-a007-1d8decd923f1",
-      "domain": "api.hcaptcha.com",
+      "name": "_shopify_y",
+      "value": "7ee5f284-f64e-4c33-b0a4-87434aa955d8",
+      "domain": ".shopify.com",
       "path": "/",
-      "expires": 1779849410.228948,
+      "expires": 1815111452.980628,
       "httpOnly": false,
       "secure": true,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "_shopify_s",
+      "value": "fb3db996-5564-463a-9d8f-f5d7f8bc3569",
+      "domain": ".shopify.com",
+      "path": "/",
+      "expires": 1783577252.980679,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "hmt_id",
+      "value": "b7e2ac23-36e0-4558-93dd-ff8efb7fcc1c",
+      "domain": "api.hcaptcha.com",
+      "path": "/",
+      "expires": 1786167431.517722,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "None",
+      "partitionKey": "https://shopify.com",
+      "_crHasCrossSiteAncestor": true
+    },
+    {
+      "name": "__cflb",
+      "value": "0H28vk2VKwPbLoawFinNCUkGYGqTnvFsAtLJL2Jjraq",
+      "domain": "api.hcaptcha.com",
+      "path": "/",
+      "expires": 1783577231.517801,
+      "httpOnly": true,
+      "secure": true,
       "sameSite": "None"
+    },
+    {
+      "name": "_merchant_essential",
+      "value": ":AZ9FYOv4AAEANE1PgFo3WON4NtMshhtjuMDieTFcLtPdx2hVMDVP2wwOUdH9awHn_pogEkuUlS-jARZU5XPTIFB5sHGEAu1RbEg4dVJ3gywy9OIW6hq3drgCU7eZ9D6u5jirhXoiqNj4IeIjLWe6hs6HIDMz4oil3algtUiFXkCH60mzv9_WugOtfpercanonIc7MhrsB6vS2h0zTXuk2SD76eTkajxzADTEKrGOPVEAKZ4zZRQpcSioqcFQUtMmKAv7BeOplrpkTmhDn3srM0CDXA4HFM0knFdzE5zP-Vw:",
+      "domain": ".shopify.com",
+      "path": "/",
+      "expires": 1815111452.556679,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "Lax"
     }
   ],
   "origins": [
@@ -107,7 +119,7 @@
       "localStorage": [
         {
           "name": "bugsnag-anonymous-id",
-          "value": "cmogl68jf0000356z0yrdmyoo"
+          "value": "cmrd2rcna00003577zw295wyf"
         },
         {
           "name": "lastAuthMethod",

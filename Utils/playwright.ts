@@ -4,11 +4,11 @@ import path from "path";
 
 export abstract class PlaywrightWrapper{
     readonly page: Page
-    readonly context: BrowserContext
+    readonly launchPersistentContext: BrowserContext
 
-    constructor(page:Page,context:BrowserContext){
+    constructor(page:Page,launchPersistentContext:BrowserContext){
         this.page = page
-        this.context = context
+        this.launchPersistentContext = launchPersistentContext
     }
 
     async loadAppUrl(url:string): Promise<void>{
@@ -127,7 +127,7 @@ export abstract class PlaywrightWrapper{
 
     async storage(path: string): Promise<void>{
         try {
-            await this.context.storageState({path})
+            await this.launchPersistentContext.storageState({path})
             
         } catch (error) {
             
@@ -210,7 +210,7 @@ export abstract class PlaywrightWrapper{
 
     async handlingNewPages(locator: string,docName: string, partialURL: string): Promise<void>{
         try {
-            const pagePromise =  this.context.waitForEvent('page',{timeout:60000})
+            const pagePromise =  this.launchPersistentContext.waitForEvent('page',{timeout:60000})
             await this.page.locator(locator).click()
             const newPage = await pagePromise
             await newPage.waitForLoadState('load')
@@ -227,7 +227,7 @@ export abstract class PlaywrightWrapper{
 
     async handlingLabels(locator: string, docName: string, partialURLs: string[]): Promise<void> {
         try {
-            const pagePromise = this.context.waitForEvent('page', { timeout: 60000 });
+            const pagePromise = this.launchPersistentContext.waitForEvent('page', { timeout: 60000 });
             await this.page.locator(locator).click();
             const newPage = await pagePromise;
             await newPage.waitForLoadState('load');
@@ -287,6 +287,4 @@ export abstract class PlaywrightWrapper{
     await this.page.click(locator);
    }
 
-
-    
 }

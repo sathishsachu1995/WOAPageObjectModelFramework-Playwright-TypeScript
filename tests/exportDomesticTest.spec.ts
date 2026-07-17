@@ -9,7 +9,7 @@ import { TrackingHistoryPage } from "../Pages/TrackingHistoryPage";
 //import exportData from "../Test-data/exportPageRoadExpressTestData.json"
 //import exportData from "../Test-data/roadExpressTestData.json"
 //import exportData from "../Test-data/exportPageMaximumAllowedWOA.json";
-import exportData from "../Test-data/startrackregression.json"
+import exportData from "../Test-data/exportPageCPChildAccount.json"
 
 
 for(const exportPage of exportData){
