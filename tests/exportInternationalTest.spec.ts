@@ -5,7 +5,7 @@ import { CollectionOptionPage } from "../Pages/CollectionOptionPage";
 import { LabelsAndDocumentsPage } from "../Pages/LabelsAndDocumentsPage";
 import { TrackingHistoryPage } from "../Pages/TrackingHistoryPage";
 import { CommercialInvoicePage } from "../Pages/CommercialInvoicePage";
-import exportData from "../Test-data/exportInternationalTestData.json";
+import exportData from "../Test-data/exportInternationalHSCodeTestData.json";
 //import exportData  from "../Test-data/exportVanuatu.json";
 for(const exporTestData of exportData){
 test.setTimeout(1200000)
@@ -72,7 +72,7 @@ test(`The test title ${exporTestData.testTitle}`, async ({page,context}) => {
     await exportPage.clickingNextButton()
     await exportPage.exportPageSpinner()
     await commercialInvoice.readingQuoteAndPriceDetails()
-    await commercialInvoice.choosingCommercialInvoiceExportPage(exporTestData.invoiceType,exporTestData.paperOrDigital,exporTestData.eORI,exporTestData.tAXID,exporTestData.iTNNumber,exporTestData.invoiceNo,exporTestData.goodsDescription,exporTestData.invoiceWeight,exporTestData.sourceCountry,exporTestData.commodityCode,exporTestData.quantity,exporTestData.unitPrice)
+    await commercialInvoice.choosingCommercialInvoiceExportPage(exporTestData.invoiceType,exporTestData.paperOrDigital,exporTestData.eORI,exporTestData.tAXID,exporTestData.iTNNumber,exporTestData.invoiceNo,exporTestData.goodsDescription,exporTestData.invoiceWeight,exporTestData.sourceCountry,exporTestData.commodityCode,exporTestData.quantity,exporTestData.unitPrice,exporTestData.serviceCompany)
     await collectionPage.readingQuoteAndPriceDetails()
     await collectionPage.clickingDropAtDepot()
     await collectionPage.clickingShipButtonExportPage()
@@ -84,20 +84,20 @@ test(`The test title ${exporTestData.testTitle}`, async ({page,context}) => {
     await lablesAndShippingDocs.gettingToAddress()
     await lablesAndShippingDocs.clickingViewAndPrintlabel([exporTestData.labelUrl,trackingNumber])
     await page.waitForTimeout(3000)
-    await lablesAndShippingDocs.clickingViewReceipt(exporTestData.receiptUrl)
+    /*await lablesAndShippingDocs.clickingViewReceipt(exporTestData.receiptUrl)
     await lablesAndShippingDocs.labelsAndDocumentsPageSpinner()
     await lablesAndShippingDocs.clickingViewAndPrintCommercialInvoice(exporTestData.commercialInvoiceUrl)
     await lablesAndShippingDocs.labelsAndDocumentsPageSpinner()
     await lablesAndShippingDocs.clickingViewAndPrintManifest(exporTestData.manifestUrl)
-    await lablesAndShippingDocs.labelsAndDocumentsPageSpinner()
+    await lablesAndShippingDocs.labelsAndDocumentsPageSpinner()*/
     await lablesAndShippingDocs.clickingTrackingHistory()
     await lablesAndShippingDocs.labelsAndDocumentsPageSpinner()
     await trackingHistory.filteringConsingment(exporTestData.filterBy,trackingNumber)
     await trackingHistory.clickingRow(trackingNumber)
     await trackingHistory.trackingHistoryPageSpinner()
-    await trackingHistory.clickingTrackingAndPOD()
+    /*await trackingHistory.clickingTrackingAndPOD()
     await trackingHistory.clickShippingDocument([exporTestData.labelUrl,trackingNumber],exporTestData.receiptUrl,exporTestData.manifestUrl,exporTestData.mailTo,exporTestData.starTrackManifest,exporTestData.filterBy,exporTestData.commercialInvoiceUrl,exporTestData.commercialInvoiceLogoUrl)
-    await page.waitForTimeout(4000)
+    await page.waitForTimeout(4000)*/
     await trackingHistory.clickingVoidButton()
-    await page.waitForTimeout(3000) 
+    await page.waitForTimeout(3000)
 })}

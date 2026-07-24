@@ -6,7 +6,7 @@ import { ExportDomesticPage } from "../Pages/ExportDomesticPage";
 import { CollectionOptionPage } from "../Pages/CollectionOptionPage";
 import { LabelsAndDocumentsPage } from "../Pages/LabelsAndDocumentsPage";
 import { TrackingHistoryPage } from "../Pages/TrackingHistoryPage";
-import quickQuoteTestData from "../Test-data/quickQuoteDomestic.json";
+import quickQuoteTestData from "../Test-data/quickQuoteDomesticCPChildAcc.json";
 //import  quickQuoteTestData  from "../Test-data/quickQuotePagePremiumTestData.json";
 //import  quickQuoteTestData  from "../Test-data/quickQuotePageRoadExpressTestData.json";
 //import  quickQuoteTestData  from "../Test-data/quickQuotePageMaximumAllowedWOA.json";
@@ -54,7 +54,7 @@ test(`The test tile ${quickQuoteData.testTitle}`,async ({page,context}) => {
     //await quickQuoteRate.testingMHFee(quickQuoteData.serviceType,quickQuoteData.serviceName,quickQuoteData.quickQuoteMHCharge)    //Testing startrack manual handling fee
     //await quickQuoteRate.testingOversizeFee(quickQuoteData.serviceType,quickQuoteData.serviceName,quickQuoteData.quickQuoteMHCharge,quickQuoteData.quickQuoteOversizeFee)
     //await quickQuoteRate.testingTailGateCharges(quickQuoteData.tailGateCollectionCharge,quickQuoteData.tailGateDeliveryCharge)      //Testing TNT tailgate fee
-    await quickQuoteRate.choosingMachshipCarrier(quickQuoteData.serviceType,quickQuoteData.serviceName)
+    await quickQuoteRate.choosingCourierPleaseCarrier(quickQuoteData.weight,quickQuoteData.count)
     await quickQuoteRate.quickQuoteRatePageSpinner()
     await page.waitForTimeout(6000)
     await exportPage.enteringCollectionCompanyName(quickQuoteData.collectionCompany)

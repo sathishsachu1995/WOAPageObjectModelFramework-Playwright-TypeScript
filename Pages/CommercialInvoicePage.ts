@@ -14,11 +14,17 @@ export class CommercialInvoicePage extends PlaywrightWrapper{
         console.log(`The Quote & Price Details we are getting : ${quoteAndPrice}`);
     }
 
-    async choosingCommercialInvoiceExportPage(invoiceType: string,paperOrDigital: string,eORI: number,tAXID: number,iTNNumber:string,invoiceNo: number,goodsDescription: string,invoiceWeight: number,sourceCountry: string,commodityCode: number,quantity: number,unitPrice: number): Promise<void>{
+    async choosingCommercialInvoiceExportPage(invoiceType: string,paperOrDigital: string,eORI: number,tAXID: number,iTNNumber:string,invoiceNo: number,goodsDescription: string,invoiceWeight: number,sourceCountry: string,commodityCode: string,quantity: number,unitPrice: number, serviceCompany: string): Promise<void>{
             
         if (invoiceType === `Help me generate`) {
-            await this.clickButton(`(//mat-select[@placeholder='Select country'])[4]`,`Commercial Invoice`,`DropDown`)  // commercial invoice dropdown clicked
-            await this.clickButton(`(//span[text()='Help Me Generate'])[1]`,`Help Me Generate`,`Button`)                // Clicking invoice type Help me generate
+            await this.clickButton(`(//mat-select[@placeholder='Select country'])[4]`,`Commercial Invoice`,`DropDown`) // commercial invoice dropdown clicked
+            if (serviceCompany === `UPS`) {
+                await this.clickButton(`(//span[text()='Help Me Generate'])`,`Help Me Generate`,`Button`)             // Clicking invoice type Help me generate
+            }
+            else{
+                await this.clickButton(`(//span[text()='Help Me Generate'])[2]`,`Help Me Generate`,`Button`)
+            }
+            
             if (paperOrDigital === `Paper`) {
                 await this.clickButton(`//div[text()=' Paper Commercial Invoice (Attach to box) ']`,`PaperInvoice`,`Radio Button`)
             }
@@ -40,7 +46,7 @@ export class CommercialInvoicePage extends PlaywrightWrapper{
             await this.clearAndType2(`(//input[@placeholder='Unit'])[3]`,`Weight`,invoiceWeight)
             //await this.clickButton(`//span[@class='mat-select-value-text ng-tns-c19-154 ng-star-inserted']`,`Source Country`,`DropDown`)
             //await this.clickButton(`(//span[text()='${sourceCountry}'])[3]`,`Source Country`,`Button`)
-            await this.clearAndType2(`//input[@placeholder='Commodity Code']`,`Commodity Code`,commodityCode)
+            await this.clearAndType(`//input[@placeholder='Commodity Code']`,`Commodity Code`,commodityCode)
             await this.clearAndType2(`//input[@placeholder='Quantity']`,`Quantity`,quantity)
             await this.clearAndType2(`//mat-label[text()='Unit Price']//following::input[1]`,`Unit Price`,unitPrice)
             await this.clickButton(`(//button[text()='Next'])[2]`,`Next`,`Button`)
@@ -74,18 +80,23 @@ export class CommercialInvoicePage extends PlaywrightWrapper{
         else if(invoiceType === `Upload own invoice`)
         {
             await this.clickButton(`(//mat-select[@placeholder='Select country'])[4]`,`Commercial Invoice`,`DropDown`)
-            await this.clickButton(`(//span[text()='Upload your own PDF invoice'])[1]`,`Upload Own Invoice`,`Button`)
+            await this.clickButton(`(//span[text()='Upload your own PDF invoice'])`,`Upload Own Invoice`,`Button`)
             await this.uploadFile(`input[type='file']`,`Uploads/sathish.pdf`)
             await this.clickButton(`(//button[text()='Next'])[2]`,`Next`,`Button`)
         }
 
     }
 
-    async choosingCommercialInvoiceImportPage(invoiceType: string,paperOrDigital: string,eORI: number,tAXID: number,iTNNumber:string,invoiceNo: number,goodsDescription: string,invoiceWeight: number,sourceCountry: string,commodityCode: number,quantity: number,unitPrice: number): Promise<void>{
+    async choosingCommercialInvoiceImportPage(invoiceType: string,paperOrDigital: string,eORI: number,tAXID: number,iTNNumber:string,invoiceNo: number,goodsDescription: string,invoiceWeight: number,sourceCountry: string,commodityCode: number,quantity: number,unitPrice: number, serviceCompany: string): Promise<void>{
             
         if (invoiceType === `Help me generate`) {
-            await this.clickButton(`(//mat-select[@placeholder='Select country'])[4]`,`Commercial Invoice`,`DropDown`)  // commercial invoice dropdown clicked
-            await this.clickButton(`(//span[text()='Help Me Generate'])[2]`,`Help Me Generate`,`Button`)                // Clicking invoice type Help me generate
+            await this.clickButton(`(//mat-select[@placeholder='Select country'])[4]`,`Commercial Invoice`,`DropDown`) // commercial invoice dropdown clicked   
+            if (serviceCompany === `UPS`) {
+                await this.clickButton(`(//span[text()='Help Me Generate'])`,`Help Me Generate`,`Button`)             // Clicking invoice type Help me generate
+            }
+            else{
+                await this.clickButton(`(//span[text()='Help Me Generate'])[2]`,`Help Me Generate`,`Button`)
+            }                
             if (paperOrDigital === `Paper`) {
                 await this.clickButton(`//div[text()=' Paper Commercial Invoice (Attach to box) ']`,`PaperInvoice`,`Radio Button`)
             }
