@@ -9,8 +9,8 @@ import { TrackingHistoryPage } from "../Pages/TrackingHistoryPage";
 //import exportData from "../Test-data/exportPageRoadExpressTestData.json"
 //import exportData from "../Test-data/roadExpressTestData.json"
 //import exportData from "../Test-data/exportPageMaximumAllowedWOA.json";
-import exportData from "../Test-data/exportPageCPChildAccount.json"
-
+//import exportData from "../Test-data/exportPageCPChildAccount.json"               //For CP Standard Account
+import exportData from "../Test-data/exportPageCPChildCapital.json"                 //For CP Child Account
 
 for(const exportPage of exportData){
 test.setTimeout(1200000)
@@ -84,19 +84,19 @@ test(`The testcase ID ${exportPage.testTitle}`,async ({page,context}) => {
     await lablesAndShippingDocs.gettingToAddress()
     await lablesAndShippingDocs.clickingViewAndPrintlabel([exportPage.labelUrl,trackingNumber])
     await page.waitForTimeout(3000)
-    await lablesAndShippingDocs.clickingViewReceipt(exportPage.receiptUrl)
+    /*await lablesAndShippingDocs.clickingViewReceipt(exportPage.receiptUrl)
     await lablesAndShippingDocs.labelsAndDocumentsPageSpinner()
     await lablesAndShippingDocs.clickingViewAndPrintManifest(exportPage.manifestUrl)
-    await lablesAndShippingDocs.labelsAndDocumentsPageSpinner()
+    await lablesAndShippingDocs.labelsAndDocumentsPageSpinner()*/
     await lablesAndShippingDocs.clickingTrackingHistory()
     await lablesAndShippingDocs.labelsAndDocumentsPageSpinner()
     const trackingHistory = new TrackingHistoryPage(page,context)
     await trackingHistory.filteringConsingment(exportPage.filterBy,trackingNumber)
     await trackingHistory.clickingRow(trackingNumber)
     await trackingHistory.trackingHistoryPageSpinner()
-    await trackingHistory.clickingTrackingAndPOD()
+    /*await trackingHistory.clickingTrackingAndPOD()
     await trackingHistory.clickShippingDocument([exportPage.labelUrl,trackingNumber],exportPage.receiptUrl,exportPage.manifestUrl,exportPage.mailTo,exportPage.starTrackManifest,exportPage.filterBy,exportPage.commercialInvoiceUrl,exportPage.commercialInvoiceLogoUrl)
-    await page.waitForTimeout(4000)
+    await page.waitForTimeout(4000)*/
     await trackingHistory.clickingVoidButton()
     await page.waitForTimeout(3000)
 

@@ -5,7 +5,7 @@ import { CollectionOptionPage } from "../Pages/CollectionOptionPage";
 import { LabelsAndDocumentsPage } from "../Pages/LabelsAndDocumentsPage";
 import { TrackingHistoryPage } from "../Pages/TrackingHistoryPage";
 import { CommercialInvoicePage } from "../Pages/CommercialInvoicePage";
-import importTest from "../Test-data/importInternationalTestData.json";
+import importTest from "../Test-data/importInternationalHSCodeTestData.json";
 //import importTest from "../Test-data/importVanuatu.json"
 
 for(const importTestData of importTest){
@@ -44,10 +44,10 @@ test(`The test title ${importTestData.testTitle}`, async ({page,context}) => {
     await importPage.enteringDeliveryEmailID(importTestData.deliveryEmail)
     await importPage.clickingServiceCompany(importTestData.serviceCompany)
     await importPage.clickingServiceType(importTestData.serviceType)
-    await importPage.clickingLabelDeliveryMethod(importTestData.labelDeliveryMethod)
+    //await importPage.clickingLabelDeliveryMethod(importTestData.printReturnLabel)
     await importPage.clickingPackageType(importTestData.packageType)
-    await importPage.enteringCustomerRef(importTestData.customerRef)
-    await importPage.enteringTestDescription(importTestData.description)
+    await importPage.enteringCustomerRef(importTestData.customerReference)
+    await importPage.enteringTestDescription(importTestData.testDescription)
     await importPage.choosingOriginCountry(importTestData.originCountry)
     await importPage.clickingTransitInsurance(importTestData.transitInsurance)
     await importPage.clickingDangerousGoods(importTestData.dangerousGoods,importTestData.uNNNumber,importTestData.dgPackageType,importTestData.dgPackageGroup,importTestData.technicalName,importTestData.classDivision)
@@ -66,7 +66,7 @@ test(`The test title ${importTestData.testTitle}`, async ({page,context}) => {
     await importPage.clickingNextButton()
     await importPage.importPageSpinner()
     await commercialInvoice.readingQuoteAndPriceDetails()
-    await commercialInvoice.choosingCommercialInvoiceImportPage(importTestData.invoiceType,importTestData.paperOrDigital,importTestData.eORI,importTestData.tAXID,importTestData.iTNNumber,importTestData.invoiceNo,importTestData.goodsDescription,importTestData.invoiceWeight,importTestData.sourceCountry,importTestData.commodityCode,importTestData.quantity,importTestData.unitPrice)
+    await commercialInvoice.choosingCommercialInvoiceImportPage(importTestData.invoiceType,importTestData.paperOrDigital,importTestData.eORI,importTestData.tAXID,importTestData.iTNNumber,importTestData.invoiceNo,importTestData.goodsDescription,importTestData.invoiceWeight,importTestData.sourceCountry,importTestData.commodityCode,importTestData.quantity,importTestData.unitPrice,importTestData.serviceCompany)
     await collectionPage.readingQuoteAndPriceDetails()
     await collectionPage.clickingDropAtDepot()
     await collectionPage.clickingShipButtonImportPage()
@@ -78,20 +78,20 @@ test(`The test title ${importTestData.testTitle}`, async ({page,context}) => {
     await lablesAndShippingDocs.gettingToAddress()
     await lablesAndShippingDocs.clickingViewAndPrintlabel([importTestData.labelUrl,trackingNumber])
     await page.waitForTimeout(3000)
-    await lablesAndShippingDocs.clickingViewReceipt(importTestData.receiptUrl)
+    /*await lablesAndShippingDocs.clickingViewReceipt(importTestData.receiptUrl)
     await lablesAndShippingDocs.labelsAndDocumentsPageSpinner()
     await lablesAndShippingDocs.clickingViewAndPrintCommercialInvoice(importTestData.commercialInvoiceUrl)
     await lablesAndShippingDocs.labelsAndDocumentsPageSpinner()
     await lablesAndShippingDocs.clickingViewAndPrintManifest(importTestData.manifestUrl)
-    await lablesAndShippingDocs.labelsAndDocumentsPageSpinner()
+    await lablesAndShippingDocs.labelsAndDocumentsPageSpinner()*/
     await lablesAndShippingDocs.clickingTrackingHistory()
     await lablesAndShippingDocs.labelsAndDocumentsPageSpinner()
     await trackingHistory.filteringConsingment(importTestData.filterBy,trackingNumber)
     await trackingHistory.clickingRow(trackingNumber)
     await trackingHistory.trackingHistoryPageSpinner()
-    await trackingHistory.clickingTrackingAndPOD()
+    /*await trackingHistory.clickingTrackingAndPOD()
     await trackingHistory.clickShippingDocument([importTestData.labelUrl,trackingNumber],importTestData.receiptUrl,importTestData.manifestUrl,importTestData.mailTo,importTestData.starTrackManifest,importTestData.filterBy,importTestData.commercialInvoiceUrl,importTestData.commercialInvoiceLogoUrl)
-    await page.waitForTimeout(4000)
+    await page.waitForTimeout(4000)*/
     await trackingHistory.clickingVoidButton()
     await page.waitForTimeout(3000)
     

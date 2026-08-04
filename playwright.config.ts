@@ -11,7 +11,7 @@ const reportConfig: OrtoniReportConfig = {
   folderPath: "report-db",
   filename: "index.html",
   logo:"logo.png",
-  title: "StarTrack Manual Handling Fee Testing - Premium Services",
+  title: "Courier please standard account rates testing",
   showProject: true,
   projectName: "World-Options Australia",
   testType: "Sanity Testing",

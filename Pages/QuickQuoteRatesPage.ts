@@ -610,7 +610,8 @@ export class QuickQuoteRatesPage extends PlaywrightWrapper{
 
     async choosingCourierPleaseCarrier(weight: number,count: number): Promise<void>{
         await this.clickButton(`//a[text()='View All']`,`View All`,`Button`)
-        await this.clickButton(`//span[text()='Couriers Please']`,`Courier Please`,`Check Box`)
+        //await this.clickButton(`//span[text()='Couriers Please']`,`Courier Please`,`Check Box`)
+        await this.clickButton(`//span[translate(normalize-space(.),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz')='couriers please']`,`Couriers Please`,`Check Box`)
 
         if (weight>0 && weight<=0.25) {
             const serviceName = await this.getInnerText(`//p[text()='250gm Satchel']`)

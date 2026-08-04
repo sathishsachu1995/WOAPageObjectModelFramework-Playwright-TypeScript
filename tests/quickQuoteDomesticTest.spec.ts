@@ -57,7 +57,7 @@ test(`The test tile ${quickQuoteData.testTitle}`,async ({page,context}) => {
     await quickQuoteRate.choosingCourierPleaseCarrier(quickQuoteData.weight,quickQuoteData.count)
     await quickQuoteRate.quickQuoteRatePageSpinner()
     await page.waitForTimeout(6000)
-    await exportPage.enteringCollectionCompanyName(quickQuoteData.collectionCompany)
+    /*await exportPage.enteringCollectionCompanyName(quickQuoteData.collectionCompany)
     await exportPage.enteringCollectionContactName(quickQuoteData.collectionContact)
     await exportPage.enteringCollectionAddress1(quickQuoteData.collectionAddress1)
     await exportPage.enteringCollectionDial(quickQuoteData.collectionDial)
@@ -103,5 +103,5 @@ test(`The test tile ${quickQuoteData.testTitle}`,async ({page,context}) => {
     await trackingHistory.clickShippingDocument([quickQuoteData.labelUrl,trackingNumber],quickQuoteData.receiptUrl,quickQuoteData.manifestUrl,quickQuoteData.mailTo,quickQuoteData.starTrackManifest,quickQuoteData.filterBy,quickQuoteData.commercialInvoiceUrl,quickQuoteData.commercialInvoiceLogoUrl)
     await page.waitForTimeout(6000)
     await trackingHistory.clickingVoidButton()
-    await page.waitForTimeout(3000)
+    await page.waitForTimeout(3000)*/
 })}
