@@ -7,9 +7,9 @@ import { CollectionOptionPage } from "../Pages/CollectionOptionPage";
 import { LabelsAndDocumentsPage } from "../Pages/LabelsAndDocumentsPage";
 import { TrackingHistoryPage } from "../Pages/TrackingHistoryPage";
 import { CommercialInvoicePage } from "../Pages/CommercialInvoicePage";
-//import quickQuoteTest from "../Test-data/quickQuoteExportInternational.json";
+import quickQuoteTest from "../Test-data/quickQuoteExportInternational.json";
 //import  quickQuoteTest from "../Test-data/quickQuoteExportInternationalVanuatu.json";
-import quickQuoteTest from "../Test-data/quickQuoteMachshipExportIntl.json";
+//import quickQuoteTest from "../Test-data/quickQuoteMachshipExportIntl.json";
 
 for(const quickQuoteTestData of quickQuoteTest){
 test.setTimeout(1200000)
@@ -53,8 +53,8 @@ test(`The test title ${quickQuoteTestData.testTitle}`, async ({page,context}) =>
     await quickQuote.clickingQuoteButton()                                   //This method will click Quote button
     await quickQuote.quickQuoteSpinner()                                     //This method will wait till quickQuote spinner loading complete
     await quickQuoteRate.quickQuoteCarrierSpinner()                          //This method will wait till all carriers are getting loaded
-    //await quickQuoteRate.choosingInternationalCarriers(quickQuoteTestData.serviceType,quickQuoteTestData.serviceName)  //This method will choose the different carriers and quote rates
-    await quickQuoteRate.choosingMachshipCarrier(quickQuoteTestData.serviceType,quickQuoteTestData.serviceName)
+    await quickQuoteRate.choosingInternationalCarriers(quickQuoteTestData.serviceType,quickQuoteTestData.serviceName)  //This method will choose the different carriers and quote rates
+    //await quickQuoteRate.choosingMachshipCarrier(quickQuoteTestData.serviceType,quickQuoteTestData.serviceName)
     await quickQuoteRate.quickQuoteRatePageSpinner()                         //This method will wait till quickQuote rate page spinner loading complete
     await page.waitForTimeout(6000)                                          //This method will wait for 6 seconds before doing any action
     await exportPage.enteringCollectionCompanyName(quickQuoteTestData.collectionCompany)  //This method will enter collection company name in the text field
@@ -84,7 +84,7 @@ test(`The test title ${quickQuoteTestData.testTitle}`, async ({page,context}) =>
     await exportPage.clickingNextButton()
     await exportPage.exportPageSpinner()
     await commercialInvoice.readingQuoteAndPriceDetails()
-    await commercialInvoice.choosingCommercialInvoiceExportPage(quickQuoteTestData.invoiceType,quickQuoteTestData.paperOrDigital,quickQuoteTestData.eORI,quickQuoteTestData.tAXID,quickQuoteTestData.iTNNumber,quickQuoteTestData.invoiceNo,quickQuoteTestData.goodsDescription,quickQuoteTestData.invoiceWeight,quickQuoteTestData.sourceCountry,quickQuoteTestData.commodityCode,quickQuoteTestData.quantity,quickQuoteTestData.unitPrice)
+    await commercialInvoice.choosingCommercialInvoiceExportPage(quickQuoteTestData.invoiceType,quickQuoteTestData.paperOrDigital,quickQuoteTestData.eORI,quickQuoteTestData.tAXID,quickQuoteTestData.iTNNumber,quickQuoteTestData.invoiceNo,quickQuoteTestData.goodsDescription,quickQuoteTestData.invoiceWeight,quickQuoteTestData.sourceCountry,quickQuoteTestData.commodityCode,quickQuoteTestData.quantity,quickQuoteTestData.unitPrice,quickQuoteTestData.serviceName,quickQuoteTestData.merchantID,quickQuoteTestData.manufacturerID,quickQuoteTestData.standardID)
     await collectionPage.readingQuoteAndPriceDetails()
     await collectionPage.clickingDropAtDepot()
     await collectionPage.clickingShipButtonExportPage()

@@ -86,7 +86,6 @@ export abstract class PlaywrightWrapper{
             await test.step(`The ${name} ${type} is clicked successfully!`, async () => {
                 await this.page.waitForSelector(locator,{state:'visible',timeout:4000})
                 await this.page.locator(locator).click()
-                
             })
             
         } catch (error) {

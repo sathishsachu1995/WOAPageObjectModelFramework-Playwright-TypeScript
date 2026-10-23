@@ -416,6 +416,40 @@ export class ExportDomesticPage extends PlaywrightWrapper{
 
     }
 
+    async ancillaryChargesValidationTOLL(manualHanldingFee: string, overSizeFee: string): Promise<void> {
+    const mHFeePopup = await this.locatingElement(`//li[strong[contains(text(),'Manual Handling Surcharge:')]]`)
+    
+    const overMaxFeePopup = await this.locatingElement(`//li[strong[contains(text(),'ManualHand.-OvermaxSize Sur.:')]]`)
+    
+    
+    const quotePopup = await this.locatingPopup(`#quoteDialog`);
+    const exception = await this.locatingPopup(`.cdk-overlay-pane`);
+
+    if (mHFeePopup) {
+        const mHFee = await this.getInnerText(`//li[strong[contains(text(),'Manual Handling Surcharge:')]]`);
+        if(mHFee == manualHanldingFee){
+            console.log(`The Manual Handling fee we are getting as per the Requirement!!! Expected ${manualHanldingFee} and the result ${mHFee}`);                    
+            await this.getQuoteMessage(`.service-wrapper`);
+        }
+        else{
+            throw new Error(`Manual Handling Fee Mismatch! Expected ${manualHanldingFee} but found ${mHFee}`);
+        } 
+    }
+    else if (overMaxFeePopup) {
+        const overMaxFee = await this.getInnerText(`//li[strong[contains(text(),'ManualHand.-OvermaxSize Sur.:')]]`);
+        if(overMaxFee == overSizeFee){
+            console.log(`The Oversize fee we are getting as per the Requirement!!! Expected ${overSizeFee} and the result ${overMaxFee}`);                    
+            await this.getQuoteMessage(`.service-wrapper`);
+        }
+        else {
+            throw new Error(`Oversize Fee Mismatch! Expected ${overSizeFee} but found ${overMaxFee}`);
+        }
+    }
+    else
+        throw new Error(`Neither Manual Handling Fee nor Oversize Fee found. Expected [${manualHanldingFee}, ${overSizeFee}] but found none.`);
+    
+    }
+
     async validatingMHFeeST(manualHandlingFee: string): Promise<void>{
         const addtionalHandling = await this.locatingPopup(`//li[strong[contains(text(),'Add. Handling Charge:')]]`)
 

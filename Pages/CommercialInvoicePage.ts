@@ -14,7 +14,7 @@ export class CommercialInvoicePage extends PlaywrightWrapper{
         console.log(`The Quote & Price Details we are getting : ${quoteAndPrice}`);
     }
 
-    async choosingCommercialInvoiceExportPage(invoiceType: string,paperOrDigital: string,eORI: number,tAXID: number,iTNNumber:string,invoiceNo: number,goodsDescription: string,invoiceWeight: number,sourceCountry: string,commodityCode: string,quantity: number,unitPrice: number, serviceCompany: string): Promise<void>{
+    async choosingCommercialInvoiceExportPage(invoiceType: string,paperOrDigital: string,eORI: number,tAXID: number,iTNNumber:string,invoiceNo: number,goodsDescription: string,invoiceWeight: number,sourceCountry: string,commodityCode: string,quantity: number,unitPrice: number, serviceCompany: string, merchantId: string,manufacturerId: string,standardId: string): Promise<void>{
             
         if (invoiceType === `Help me generate`) {
             await this.clickButton(`(//mat-select[@placeholder='Select country'])[4]`,`Commercial Invoice`,`DropDown`) // commercial invoice dropdown clicked
@@ -44,8 +44,14 @@ export class CommercialInvoicePage extends PlaywrightWrapper{
             await this.clearAndType2(`//input[@formcontrolname='InvoiceNumber']`,`Invoice Number`,invoiceNo)
             await this.clearAndType(`(//input[@placeholder='Search/create contact reference'])[3]`,`Goods Description`,goodsDescription)
             await this.clearAndType2(`(//input[@placeholder='Unit'])[3]`,`Weight`,invoiceWeight)
-            //await this.clickButton(`//span[@class='mat-select-value-text ng-tns-c19-154 ng-star-inserted']`,`Source Country`,`DropDown`)
-            //await this.clickButton(`(//span[text()='${sourceCountry}'])[3]`,`Source Country`,`Button`)
+            const merchantProductId = await this.locatingElement(`//input[@placeholder='Merchant Product ID']`)
+            if (merchantProductId == true) {
+                await this.clearAndType(`//input[@placeholder='Merchant Product ID']`,`Merchant Product ID`, merchantId)
+                await this.clearAndType(`//input[@placeholder='Manufacturer Product ID']`,`Manufacturer Product ID`, manufacturerId)
+                await this.clearAndType(`//input[@placeholder='Standardised Product ID']`,`Standardised Product ID`, standardId)
+            }
+            await this.clickButton(`//span[@class='mat-select-value-text ng-tns-c19-154 ng-star-inserted']`,`Source Country`,`DropDown`)
+            await this.clickButton(`(//span[text()='${sourceCountry}'])[3]`,`Source Country`,`Button`)
             await this.clearAndType(`//input[@placeholder='Commodity Code']`,`Commodity Code`,commodityCode)
             await this.clearAndType2(`//input[@placeholder='Quantity']`,`Quantity`,quantity)
             await this.clearAndType2(`//mat-label[text()='Unit Price']//following::input[1]`,`Unit Price`,unitPrice)
@@ -87,7 +93,7 @@ export class CommercialInvoicePage extends PlaywrightWrapper{
 
     }
 
-    async choosingCommercialInvoiceImportPage(invoiceType: string,paperOrDigital: string,eORI: number,tAXID: number,iTNNumber:string,invoiceNo: number,goodsDescription: string,invoiceWeight: number,sourceCountry: string,commodityCode: string,quantity: number,unitPrice: number, serviceCompany: string): Promise<void>{
+    async choosingCommercialInvoiceImportPage(invoiceType: string,paperOrDigital: string,eORI: number,tAXID: number,iTNNumber:string,invoiceNo: number,goodsDescription: string,invoiceWeight: number,sourceCountry: string,commodityCode: string,quantity: number,unitPrice: number, serviceCompany: string, merchantId: string, manufacturerId: string, standardId: string): Promise<void>{
             
         if (invoiceType === `Help me generate`) {
             await this.clickButton(`(//mat-select[@placeholder='Select country'])[4]`,`Commercial Invoice`,`DropDown`) // commercial invoice dropdown clicked   
@@ -116,8 +122,14 @@ export class CommercialInvoicePage extends PlaywrightWrapper{
             await this.clearAndType2(`//input[@formcontrolname='InvoiceNumber']`,`Invoice Number`,invoiceNo)
             await this.clearAndType(`(//input[@placeholder='Search/create contact reference'])[3]`,`Goods Description`,goodsDescription)
             await this.clearAndType2(`(//input[@placeholder='Unit'])[3]`,`Weight`,invoiceWeight)
-            //await this.clickButton(`//span[@class='mat-select-value-text ng-tns-c19-154 ng-star-inserted']`,`Source Country`,`DropDown`)
-            //await this.clickButton(`(//span[text()='${sourceCountry}'])[3]`,`Source Country`,`Button`)
+            const merchantProductId = await this.locatingElement(`//input[@placeholder='Merchant Product ID']`)
+            if (merchantProductId == true) {
+                await this.clearAndType(`//input[@placeholder='Merchant Product ID']`,`Merchant Product ID`, merchantId)
+                await this.clearAndType(`//input[@placeholder='Manufacturer Product ID']`,`Manufacturer Product ID`, manufacturerId)
+                await this.clearAndType(`//input[@placeholder='Standardised Product ID']`,`Standardised Product ID`, standardId)
+            }
+            await this.clickButton(`//span[@class='mat-select-value-text ng-tns-c19-154 ng-star-inserted']`,`Source Country`,`DropDown`)
+            await this.clickButton(`(//span[text()='${sourceCountry}'])[3]`,`Source Country`,`Button`)
             await this.clearAndType(`//input[@placeholder='Commodity Code']`,`Commodity Code`,commodityCode)
             await this.clearAndType2(`//input[@placeholder='Quantity']`,`Quantity`,quantity)
             await this.clearAndType2(`//mat-label[text()='Unit Price']//following::input[1]`,`Unit Price`,unitPrice)
