@@ -935,102 +935,117 @@ export class QuickQuoteRatesPage extends PlaywrightWrapper{
 
         if (serviceType == `parcel` && serviceName == `Road Express`) 
         {
-            const additionalHandling = await this.locatingPopup(`//p[text()='Road Express']//following::span[text()='Add. Handling'][1]`)
-            const oversizeHandling = await this.locatingPopup(`//p[text()='Road Express']//following::span[text()='Over Size'][1]`)
+            const additionalHandling = await this.locatingElement(`//p[text()='Road Express']//following::div[span[contains(text(),'Add. Handling')]][1]`)
+            const oversizeHandling = await this.locatingElement(`//p[text()='Road Express']//following::div[span[contains(text(),'Over Size')]][1]`)
             if (additionalHandling) {
-                const additionalHandlingFee = await this.getInnerText(`//p[text()='Road Express']//following::span[text()='Add. Handling'][1]`)
-                if (manualHandlingCharge === additionalHandlingFee) {
+                const additionalHandlingFee = await this.getInnerText(`//p[text()='Road Express']//following::div[span[contains(text(),'Add. Handling')]][1]`)
+                const normalizeText = (text: string) => text.replace(/\s+/g, " ").trim();
+                if (normalizeText(manualHandlingCharge) === normalizeText(additionalHandlingFee)) {
                     console.log(`Manual handling or Additional handling fee is getting charged`);
                     console.log(`The Manual Handling Fee we are getting as per the Requirement!!! Expected ${manualHandlingCharge} and the result ${additionalHandlingFee}`);
-                    const serviceName = await this.getInnerText(`//p[text()='Road Express']`)
-                    console.log(`Service name : StarTrack ${serviceName}`);
-                    const starTrackRoadExpressParcelRates = await this.getInnerText(`//p[text()='Road Express']//following::div[@class= 'box-white-section'][1]`)
-                    console.log(`The StarTrack Road Express Parcel rates we are getting : ${starTrackRoadExpressParcelRates}`);
-                    await this.clickButton(`//p[text()='Road Express']/following::button[1]`,`Book now`,`Button`)  
-                }   
+                }
+                else {
+                       throw new Error(`Additional handling fee mismatch. Expected ${manualHandlingCharge}, got ${additionalHandlingFee}`);
+                } 
             }
-            else if(oversizeHandling){
-                const oversizeFee = await this.getInnerText(`//p[text()='Road Express']//following::span[text()='Over Size'][1]`)
-                if (oversizeCharge === oversizeFee) {
+
+            if(oversizeHandling){
+                const oversizeFee = await this.getInnerText(`//p[text()='Road Express']//following::div[span[contains(text(),'Over Size')]][1]`)
+                const normalizeText = (text: string) => text.replace(/\s+/g, " ").trim();
+                if (normalizeText(oversizeCharge) === normalizeText(oversizeFee)) {
                     console.log(`Oversize fee is getting charged`);
                     console.log(`The Oversize Fee we are getting as per the Requirement!!! Expected ${oversizeCharge} and the result ${oversizeFee}`);
-                    const serviceName = await this.getInnerText(`//p[text()='Road Express']`)
-                    console.log(`Service name : StarTrack ${serviceName}`);
-                    const starTrackRoadExpressParcelRates = await this.getInnerText(`//p[text()='Road Express']//following::div[@class= 'box-white-section'][1]`)
-                    console.log(`The StarTrack Road Express Parcel rates we are getting : ${starTrackRoadExpressParcelRates}`);
-                    await this.clickButton(`//p[text()='Road Express']/following::button[1]`,`Book now`,`Button`)
                 }
+                    else {
+                        throw new Error(`Oversize fee mismatch. Expected ${oversizeCharge}, got ${oversizeFee}`);
+                    }
             }
-            else
-            {
-                throw new Error(`Oversize fee not found!!!! :-( )`);
+
+            if (!additionalHandling && !oversizeHandling) {
+                throw new Error(`Neither Manual handling fee nor Oversize fee found!!!! :-( )`);
             }
+
+            const serviceName = await this.getInnerText(`//p[text()='Road Express']`)
+            console.log(`Service name : StarTrack ${serviceName}`);
+            const starTrackRoadExpressParcelRates = await this.getInnerText(`//p[text()='Road Express']//following::div[@class= 'box-white-section'][1]`)
+            console.log(`The StarTrack Road Express Parcel rates we are getting : ${starTrackRoadExpressParcelRates}`);
+            await this.clickButton(`//p[text()='Road Express']/following::button[1]`,`Book now`,`Button`)
         }
         else if (serviceType == `parcel` && serviceName == `Premium Air Freight`)
         {
-            const additionalHandling = await this.locatingPopup(`//p[text()='Premium Air Freight']//following::span[text()='Add. Handling'][1]`)
-            const oversizeHandling = await this.locatingPopup(`//p[text()='Premium Air Freight']//following::span[text()='Over Size'][1]`)
+            const additionalHandling = await this.locatingElement(`//p[text()='Premium Air Freight']//following::div[span[contains(text(),'Add. Handling')]][1]`)
+            const oversizeHandling = await this.locatingElement(`//p[text()='Premium Air Freight']//following::div[span[contains(text(),'Over Size')]][1]`)
             if (additionalHandling) {
-                const additionalHandlingFee = await this.getInnerText(`//p[text()='Premium Air Freight']//following::span[text()='Add. Handling'][1]`)
-                if (manualHandlingCharge === additionalHandlingFee) {
+                const additionalHandlingFee = await this.getInnerText(`//p[text()='Premium Air Freight']//following::div[span[contains(text(),'Add. Handling')]][1]`)
+                const normalizeText = (text: string) => text.replace(/\s+/g, " ").trim();
+                if (normalizeText(manualHandlingCharge) === normalizeText(additionalHandlingFee)) {
                     console.log(`Manual handling or Additional handling fee is getting charged`);
                     console.log(`The Manual Handling Fee we are getting as per the Requirement!!! Expected ${manualHandlingCharge} and the result ${additionalHandlingFee}`);
-                    const serviceName = await this.getInnerText(`//p[text()='Premium Air Freight']`)
-                    console.log(`Service name : StarTrack ${serviceName}`);
-                    const starTrackPremiumAirFreightParcelRates = await this.getInnerText(`//p[text()='Premium Air Freight']//following::div[@class= 'box-white-section'][1]`)
-                    console.log(`The StarTrack Premium Air Freight Parcel rates we are getting : ${starTrackPremiumAirFreightParcelRates}`);
-                    await this.clickButton(`//p[text()='Premium Air Freight']/following::button[1]`,`Book now`,`Button`)
                 }
+                else {
+                       throw new Error(`Additional handling fee mismatch. Expected ${manualHandlingCharge}, got ${additionalHandlingFee}`);
+                } 
             }
-            else if(oversizeHandling){
-                const oversizeFee = await this.getInnerText(`//p[text()='Premium Air Freight']//following::span[text()='Over Size'][1]`)
-                if (oversizeCharge === oversizeFee) {
+
+            if(oversizeHandling){
+                const oversizeFee = await this.getInnerText(`//p[text()='Premium Air Freight']//following::div[span[contains(text(),'Over Size')]][1]`)
+                const normalizeText = (text: string) => text.replace(/\s+/g, " ").trim();
+                if (normalizeText(oversizeCharge) === normalizeText(oversizeFee)) {
                     console.log(`Oversize fee is getting charged`);
-                    console.log(`The Oversize Fee we are getting as per the Requirement!!! Expected ${oversizeCharge} and the result ${oversizeFee}`);
-                    const serviceName = await this.getInnerText(`//p[text()='Premium Air Freight']`)
-                    console.log(`Service name : StarTrack ${serviceName}`);
-                    const starTrackPremiumAirFreightParcelRates = await this.getInnerText(`//p[text()='Premium Air Freight']//following::div[@class= 'box-white-section'][1]`)
-                    console.log(`The StarTrack Premium Air Freight Parcel rates we are getting : ${starTrackPremiumAirFreightParcelRates}`);
-                    await this.clickButton(`//p[text()='Premium Air Freight']/following::button[1]`,`Book now`,`Button`)
+                    console.log(`The Oversize Fee we are getting as per the Requirement!!! Expected ${oversizeCharge} and the result ${oversizeFee}`);   
+                }
+                else {
+                       throw new Error(`Oversize fee mismatch. Expected ${oversizeCharge}, got ${oversizeFee}`);
                 }
             }
-            else
-            {
-                throw new Error(`Oversize fee not found!!!! :-( )`);
+
+            if (!additionalHandling && !oversizeHandling) {
+                throw new Error(`Neither Manual handling fee nor Oversize fee found!!!! :-( )`);
             }
+
+            const serviceName = await this.getInnerText(`//p[text()='Premium Air Freight']`)
+            console.log(`Service name : StarTrack ${serviceName}`);
+            const starTrackPremiumAirFreightParcelRates = await this.getInnerText(`//p[text()='Premium Air Freight']//following::div[@class= 'box-white-section'][1]`)
+            console.log(`The StarTrack Premium Air Freight Parcel rates we are getting : ${starTrackPremiumAirFreightParcelRates}`);
+            await this.clickButton(`//p[text()='Premium Air Freight']/following::button[1]`,`Book now`,`Button`) 
         }
         else if (serviceType == `parcel` && serviceName == `Fixed Price Premium`)
         {
-            const additionalHandling = await this.locatingPopup(`//p[text()='Fixed Price Premium']//following::span[text()='Add. Handling'][1]`)
-            const oversizeHandling = await this.locatingPopup(`//p[text()='Fixed Price Premium']//following::span[text()='Over Size'][1]`)
+            const additionalHandling = await this.locatingElement(`//p[text()='Fixed Price Premium']//following::div[span[contains(text(),'Add. Handling')]][1]`)
+            const oversizeHandling = await this.locatingElement(`//p[text()='Fixed Price Premium']//following::div[span[contains(text(),'Over Size')]][1]`)
             if (additionalHandling) {
-                const additionalHandlingFee = await this.getInnerText(`//p[text()='Fixed Price Premium']//following::span[text()='Add. Handling'][1]`)
-                if (manualHandlingCharge === additionalHandlingFee) {
+                const additionalHandlingFee = await this.getInnerText(`//p[text()='Fixed Price Premium']//following::div[span[contains(text(),'Add. Handling')]][1]`)
+                const normalizeText = (text: string) => text.replace(/\s+/g, " ").trim();
+                if (normalizeText(manualHandlingCharge) === normalizeText(additionalHandlingFee)) {
                     console.log(`Manual handling or Additional handling fee is getting charged`);
                     console.log(`The Manual Handling Fee we are getting as per the Requirement!!! Expected ${manualHandlingCharge} and the result ${additionalHandlingFee}`);
-                    const serviceName = await this.getInnerText(`//p[text()='Fixed Price Premium']`)
-                    console.log(`Service name : StarTrack ${serviceName}`);
-                    const starTrackFixedPricePremiumParcelRates = await this.getInnerText(`//p[text()='Fixed Price Premium']//following::div[@class= 'box-white-section'][1]`)
-                    console.log(`The StarTrack Fixed Price Premium Parcel rates we are getting : ${starTrackFixedPricePremiumParcelRates}`);
-                    await this.clickButton(`//p[text()='Fixed Price Premium']/following::button[1]`,`Book now`,`Button`)
+                }
+                else {
+                       throw new Error(`Additional handling fee mismatch. Expected ${manualHandlingCharge}, got ${additionalHandlingFee}`);
                 }
             }
-            else if(oversizeHandling){
-                const oversizeFee = await this.getInnerText(`//p[text()='Fixed Price Premium']//following::span[text()='Over Size'][1]`)
-                if (oversizeCharge === oversizeFee) {
+
+            if(oversizeHandling){
+                const oversizeFee = await this.getInnerText(`//p[text()='Fixed Price Premium']//following::div[span[contains(text(),'Over Size')]][1]`)
+                const normalizeText = (text: string) => text.replace(/\s+/g, " ").trim();
+                if (normalizeText(oversizeCharge) === normalizeText(oversizeFee)) {
                     console.log(`Oversize fee is getting charged`);
-                    console.log(`The Oversize Fee we are getting as per the Requirement!!! Expected ${oversizeCharge} and the result ${oversizeFee}`);
-                    const serviceName = await this.getInnerText(`//p[text()='Fixed Price Premium']`)
-                    console.log(`Service name : StarTrack ${serviceName}`);
-                    const starTrackFixedPricePremiumParcelRates = await this.getInnerText(`//p[text()='Fixed Price Premium']//following::div[@class= 'box-white-section'][1]`)
-                    console.log(`The StarTrack Fixed Price Premium Parcel rates we are getting : ${starTrackFixedPricePremiumParcelRates}`);
-                    await this.clickButton(`//p[text()='Fixed Price Premium']/following::button[1]`,`Book now`,`Button`)
+                    console.log(`The Oversize Fee we are getting as per the Requirement!!! Expected ${oversizeCharge} and the result ${oversizeFee}`);   
+                }
+                else {
+                       throw new Error(`Oversize fee mismatch. Expected ${oversizeCharge}, got ${oversizeFee}`);
                 }
             }
-            else
-            {
-                throw new Error(`Oversize fee not found!!!! :-( )`);
+
+            if (!additionalHandling && !oversizeHandling) {
+                throw new Error(`Neither Manual handling fee nor Oversize fee found!!!! :-( )`);
             }
+
+            const serviceName = await this.getInnerText(`//p[text()='Fixed Price Premium']`)
+            console.log(`Service name : StarTrack ${serviceName}`);
+            const starTrackFixedPricePremiumParcelRates = await this.getInnerText(`//p[text()='Fixed Price Premium']//following::div[@class= 'box-white-section'][1]`)
+            console.log(`The StarTrack Fixed Price Premium Parcel rates we are getting : ${starTrackFixedPricePremiumParcelRates}`);
+            await this.clickButton(`//p[text()='Fixed Price Premium']/following::button[1]`,`Book now`,`Button`)
 
         }
         else if (serviceType == `bulk` && serviceName == `Road Express`)
@@ -1038,69 +1053,80 @@ export class QuickQuoteRatesPage extends PlaywrightWrapper{
             const serviceName = await this.getInnerText(`//p[text()='Road Express']`)
             console.log(`Service name : StarTrack ${serviceName}`);
             await this.clickButton(`//p[text()='Road Express']//following::span[@class='font-montserrat freightprice'][1]`,`Rates`,`Icon`)
-            const additionalHandling = await this.locatingPopup(`//p[text()='Road Express']//following::span[text()='Add. Handling'][1]`)
-            const oversizeHandling = await this.locatingPopup(`//p[text()='Road Express']//following::strong[text()='Over Size Charge:'][1]`)
+            const additionalHandling = await this.locatingElement(`//li[strong[contains(text(),'Additional Handling Charge:')]]`)
+            const oversizeHandling = await this.locatingElement(`//li[strong[contains(text(),'Over Size Charge:')]]`)
             if (additionalHandling) {
-                const additionalHandlingFee = await this.getInnerText(`//p[text()='Road Express']//following::span[text()='Add. Handling'][1]`)
-                if (manualHandlingCharge === additionalHandlingFee) {
+                const additionalHandlingFee = await this.getInnerText(`//li[strong[contains(text(),'Additional Handling Charge:')]]`)
+                const normalizeText = (text: string) => text.replace(/\s+/g, " ").trim();
+                if (normalizeText(manualHandlingCharge) === normalizeText(additionalHandlingFee)) {
                     console.log(`Manual handling or Additional handling fee is getting charged`);
                     console.log(`The Manual Handling Fee we are getting as per the Requirement!!! Expected ${manualHandlingCharge} and the result ${additionalHandlingFee}`);
-                    const starTrackRoadExpressPalletRates =  await this.getInnerText(`//app-freight-price-dialog[@class='ng-star-inserted']`)
-                    console.log(`The StarTrack Road Express Pallet rates we are getting : ${starTrackRoadExpressPalletRates}`);
-                    await this.clickButton(`//span[text()='Ok']`,`OK`,`Button`)
-                    await this.clickButton(`//p[text()='Road Express']/following::button[1]`,`Book now`,`Button`)
                 }
-            }
-            else if(oversizeHandling){
-                const oversizeFee = await this.getInnerText(`//p[text()='Road Express']//following::strong[text()='Over Size Charge:'][1]`)
-                if (oversizeCharge === oversizeFee) {
-                    console.log(`Oversize fee is getting charged`);
-                    console.log(`The Oversize Fee we are getting as per the Requirement!!! Expected ${oversizeCharge} and the result ${oversizeFee}`);
-                    const starTrackRoadExpressPalletRates =  await this.getInnerText(`//app-freight-price-dialog[@class='ng-star-inserted']`)
-                    console.log(`The StarTrack Road Express Pallet rates we are getting : ${starTrackRoadExpressPalletRates}`);
-                    await this.clickButton(`//span[text()='Ok']`,`OK`,`Button`)
-                    await this.clickButton(`//p[text()='Road Express']/following::button[1]`,`Book now`,`Button`)
+                else {
+                       throw new Error(`Additional handling fee mismatch. Expected ${manualHandlingCharge}, got ${additionalHandlingFee}`);
                 }
-            }
-            else
-            {
-                throw new Error(`Oversize fee not found!!!! :-( )`);
             }
 
+            if (oversizeHandling) {
+                const oversizeFee = await this.getInnerText(`//li[strong[contains(text(),'Over Size Charge:')]]`)
+                const normalizeText = (text: string) => text.replace(/\s+/g, " ").trim();
+                if (normalizeText(oversizeCharge) === normalizeText(oversizeFee)){
+                    console.log(`Oversize fee is getting charged`);
+                    console.log(`The Oversize Fee we are getting as per the Requirement!!! Expected ${oversizeCharge} and the result ${oversizeFee}`);
+                }
+                else {
+                    throw new Error(`Oversize fee mismatch. Expected ${oversizeCharge}, got ${oversizeFee}`);
+                }
+            }
+
+            if (!additionalHandling && !oversizeHandling) {
+                throw new Error(`Neither Manual handling fee nor Oversize fee found!!!! :-( )`);
+            }
+            const starTrackRoadExpressPalletRates =  await this.getInnerText(`//app-freight-price-dialog[@class='ng-star-inserted']`)
+            console.log(`The StarTrack Road Express Pallet rates we are getting : ${starTrackRoadExpressPalletRates}`);
+            await this.clickButton(`//span[text()='Ok']`,`OK`,`Button`)
+            await this.clickButton(`//p[text()='Road Express']/following::button[1]`,`Book now`,`Button`)
         }
         else if (serviceType == `bulk` && serviceName == `Premium Air Freight`)
         {
             const serviceName = await this.getInnerText(`//p[text()='Premium Air Freight']`)
             console.log(`Service name : StarTrack ${serviceName}`);
             await this.clickButton(`//p[text()='Premium Air Freight']//following::span[@class='font-montserrat freightprice'][1]`,`Rates`,`Icon`)
-            const additionalHandling = await this.locatingPopup(`//p[text()='Premium Air Freight']//following::span[text()='Add. Handling'][1]`)
-            const oversizeHandling = await this.locatingPopup(`//p[text()='Premium Air Freight']//following::strong[text()='Over Size Charge:'][1]`)
+            const additionalHandling = await this.locatingElement(`//li[strong[contains(text(),'Additional Handling Charge:')]]`)
+            const oversizeHandling = await this.locatingElement(`//li[strong[contains(text(),'Over Size Charge:')]]`)
             if (additionalHandling) {
-                const additionalHandlingFee = await this.getInnerText(`//p[text()='Premium Air Freight']//following::span[text()='Add. Handling'][1]`)
-                if (manualHandlingCharge === additionalHandlingFee) {
+                const additionalHandlingFee = await this.getInnerText(`//li[strong[contains(text(),'Additional Handling Charge:')]]`)
+                const normalizeText = (text: string) => text.replace(/\s+/g, " ").trim();
+                if (normalizeText(manualHandlingCharge) === normalizeText(additionalHandlingFee)) {
                     console.log(`Manual handling or Additional handling fee is getting charged`);
-                    console.log(`The Manual Handling Fee we are getting as per the Requirement!!! Expected ${manualHandlingCharge} and the result ${additionalHandlingFee}`);
-                    const starTrackRoadExpressPalletRates =  await this.getInnerText(`//app-freight-price-dialog[@class='ng-star-inserted']`)
-                    console.log(`The StarTrack Premium Air Freight Pallet rates we are getting : ${starTrackRoadExpressPalletRates}`);
-                    await this.clickButton(`//span[text()='Ok']`,`OK`,`Button`)
-                    await this.clickButton(`//p[text()='Premium Air Freight']/following::button[1]`,`Book now`,`Button`)
+                    console.log(`The Manual Handling Fee we are getting as per the Requirement!!! Expected ${manualHandlingCharge} and the result ${additionalHandlingFee}`);  
+                }
+                else {
+                       throw new Error(`Additional handling fee mismatch. Expected ${manualHandlingCharge}, got ${additionalHandlingFee}`);
                 }
             }
-            else if(oversizeHandling){
-                const oversizeFee = await this.getInnerText(`//p[text()='Premium Air Freight']//following::strong[text()='Over Size Charge:'][1]`)
-                if (oversizeCharge === oversizeFee) {
+
+            if(oversizeHandling){
+                const oversizeFee = await this.getInnerText(`//li[strong[contains(text(),'Over Size Charge:')]]`)
+                const normalizeText = (text: string) => text.replace(/\s+/g, " ").trim();
+                if (normalizeText(oversizeCharge) === normalizeText(oversizeFee)) {
                     console.log(`Oversize fee is getting charged`);
                     console.log(`The Oversize Fee we are getting as per the Requirement!!! Expected ${oversizeCharge} and the result ${oversizeFee}`);
-                    const starTrackPremiumAirFreightPalletRates =  await this.getInnerText(`//app-freight-price-dialog[@class='ng-star-inserted']`)
-                    console.log(`The StarTrack Premium Air Freight Pallet rates we are getting : ${starTrackPremiumAirFreightPalletRates}`);
-                    await this.clickButton(`//span[text()='Ok']`,`OK`,`Button`)
-                    await this.clickButton(`//p[text()='Premium Air Freight']/following::button[1]`,`Book now`,`Button`)
+                }
+                else {
+                    throw new Error(`Oversize fee mismatch. Expected ${oversizeCharge}, got ${oversizeFee}`);
                 }
             }
-            else
-            {
-                throw new Error(`Oversize fee not found!!!! :-( )`);
+
+            if (!additionalHandling && !oversizeHandling) {
+                throw new Error(`Neither Manual handling fee nor Oversize fee found!!!! :-( )`);
             }
+
+            const starTrackRoadExpressPalletRates =  await this.getInnerText(`//app-freight-price-dialog[@class='ng-star-inserted']`)
+            console.log(`The StarTrack Premium Air Freight Pallet rates we are getting : ${starTrackRoadExpressPalletRates}`);
+            await this.clickButton(`//span[text()='Ok']`,`OK`,`Button`)
+            await this.clickButton(`//p[text()='Premium Air Freight']/following::button[1]`,`Book now`,`Button`)
+            
 
         }
         else if (serviceType == `bulk` && serviceName == `Fixed Price Premium`)
@@ -1108,34 +1134,39 @@ export class QuickQuoteRatesPage extends PlaywrightWrapper{
             const serviceName = await this.getInnerText(`//p[text()='Fixed Price Premium']`)
             console.log(`Service name : StarTrack ${serviceName}`);
             await this.clickButton(`//p[text()='Fixed Price Premium']//following::span[@class='font-montserrat freightprice'][1]`,`Rates`,`Icon`)
-            const additionalHandling = await this.locatingPopup(`//p[text()='Fixed Price Premium']//following::span[text()='Add. Handling'][1]`)
-            const oversizeHandling = await this.locatingPopup(`//p[text()='Fixed Price Premium']//following::strong[text()='Over Size Charge:'][1]`)
+            const additionalHandling = await this.locatingElement(`//li[strong[contains(text(),'Additional Handling Charge:')]]`)
+            const oversizeHandling = await this.locatingElement(`//li[strong[contains(text(),'Over Size Charge:')]]`)
             if (additionalHandling) {
-                const additionalHandlingFee = await this.getInnerText(`//p[text()='Fixed Price Premium']//following::span[text()='Add. Handling'][1]`)
-                if (manualHandlingCharge === additionalHandlingFee) {
+                const additionalHandlingFee = await this.getInnerText(`//li[strong[contains(text(),'Additional Handling Charge:')]]`)
+                const normalizeText = (text: string) => text.replace(/\s+/g, " ").trim();
+                if (normalizeText(manualHandlingCharge) === normalizeText(additionalHandlingFee)) {
                     console.log(`Manual handling or Additional handling fee is getting charged`);
-                    console.log(`The Manual Handling Fee we are getting as per the Requirement!!! Expected ${manualHandlingCharge} and the result ${additionalHandlingFee}`);
-                    const starTrackRoadExpressPalletRates =  await this.getInnerText(`//app-freight-price-dialog[@class='ng-star-inserted']`)
-                    console.log(`The StarTrack Fixed Price Premium Pallet rates we are getting : ${starTrackRoadExpressPalletRates}`);
-                    await this.clickButton(`//span[text()='Ok']`,`OK`,`Button`)
-                    await this.clickButton(`//p[text()='Fixed Price Premium']/following::button[1]`,`Book now`,`Button`)
+                    console.log(`The Manual Handling Fee we are getting as per the Requirement!!! Expected ${manualHandlingCharge} and the result ${additionalHandlingFee}`);   
+                }
+                else {
+                       throw new Error(`Additional handling fee mismatch. Expected ${manualHandlingCharge}, got ${additionalHandlingFee}`);
                 }
             }
-            else if(oversizeHandling){
-                const oversizeFee = await this.getInnerText(`//p[text()='Fixed Price Premium']//following::strong[text()='Over Size Charge:'][1]`)
-                if (oversizeCharge === oversizeFee) {
+
+            if(oversizeHandling){
+                const oversizeFee = await this.getInnerText(`//li[strong[contains(text(),'Over Size Charge:')]]`)
+                const normalizeText = (text: string) => text.replace(/\s+/g, " ").trim();
+                if (normalizeText(oversizeCharge) === normalizeText(oversizeFee)) {
                     console.log(`Oversize fee is getting charged`);
                     console.log(`The Oversize Fee we are getting as per the Requirement!!! Expected ${oversizeCharge} and the result ${oversizeFee}`);
-                    const starTrackFixedPricePremiumPalletRates =  await this.getInnerText(`//app-freight-price-dialog[@class='ng-star-inserted']`)
-                    console.log(`The StarTrack Fixed Price Premium Pallet rates we are getting : ${starTrackFixedPricePremiumPalletRates}`);
-                    await this.clickButton(`//span[text()='Ok']`,`OK`,`Button`)
-                    await this.clickButton(`//p[text()='Fixed Price Premium']/following::button[1]`,`Book now`,`Button`)
+                }
+                else {
+                    throw new Error(`Oversize fee mismatch. Expected ${oversizeCharge}, got ${oversizeFee}`);
                 }
             }
-            else
-            {
-                throw new Error(`Oversize fee not found!!!! :-( )`);
+
+            if (!additionalHandling && !oversizeHandling) {
+                throw new Error(`Neither Manual handling fee nor Oversize fee found!!!! :-( )`);
             }
+            const starTrackRoadExpressPalletRates =  await this.getInnerText(`//app-freight-price-dialog[@class='ng-star-inserted']`)
+            console.log(`The StarTrack Fixed Price Premium Pallet rates we are getting : ${starTrackRoadExpressPalletRates}`);
+            await this.clickButton(`//span[text()='Ok']`,`OK`,`Button`)
+            await this.clickButton(`//p[text()='Fixed Price Premium']/following::button[1]`,`Book now`,`Button`)
 
         }
         else {

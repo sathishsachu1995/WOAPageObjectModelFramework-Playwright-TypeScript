@@ -416,14 +416,11 @@ export class ExportDomesticPage extends PlaywrightWrapper{
 
     }
 
-    async ancillaryChargesValidationTOLL(manualHanldingFee: string, overSizeFee: string): Promise<void> {
+    async ancillaryChargesValidationTOLL(manualHanldingFee: string, overSizeFee: string): Promise<void> {       // Toll IPEC and Priority only have Manual Handling and Oversize charges, so we are validating only these two charges here
+
     const mHFeePopup = await this.locatingElement(`//li[strong[contains(text(),'Manual Handling Surcharge:')]]`)
     
     const overMaxFeePopup = await this.locatingElement(`//li[strong[contains(text(),'ManualHand.-OvermaxSize Sur.:')]]`)
-    
-    
-    const quotePopup = await this.locatingPopup(`#quoteDialog`);
-    const exception = await this.locatingPopup(`.cdk-overlay-pane`);
 
     if (mHFeePopup) {
         const mHFee = await this.getInnerText(`//li[strong[contains(text(),'Manual Handling Surcharge:')]]`);
@@ -447,8 +444,43 @@ export class ExportDomesticPage extends PlaywrightWrapper{
     }
     else
         throw new Error(`Neither Manual Handling Fee nor Oversize Fee found. Expected [${manualHanldingFee}, ${overSizeFee}] but found none.`);
-    
     }
+
+    async ancillaryChargesValidationIntermodal(overlengthFee: string): Promise<void> {                      //Toll Intermodal only have Over Length fee, so we are validating only this charge here
+
+    const overlengthFeePopup = await this.locatingElement(`//li[strong[contains(text(),'Over Length Surcharge:')]]`)
+
+    if (overlengthFeePopup) {
+        const overlengthFeeValue = await this.getInnerText(`//li[strong[contains(text(),'Over Length Surcharge:')]]`);
+        if(overlengthFeeValue == overlengthFee){
+            console.log(`The Over Length fee we are getting as per the Requirement!!! Expected ${overlengthFee} and the result ${overlengthFeeValue}`);                    
+            await this.getQuoteMessage(`.service-wrapper`);
+        }
+        else{
+            throw new Error(`Over Length Fee Mismatch! Expected ${overlengthFee} but found ${overlengthFeeValue}`);
+        } 
+    }
+    else
+        throw new Error(`Over Length Fee not found. Expected [${overlengthFee}] but found none.`);
+    }
+
+    async testingRegionalAreaSurcharge(regionalAreaCharge: string): Promise<void> {
+
+        const regionalAreaFee = await this.locatingElement(`//li[strong[contains(text(),'Regional Area Surcharge:')]]`);
+
+        if (regionalAreaFee) {
+            const regionalAreaFeeValue = await this.getInnerText(`//li[strong[contains(text(),'Regional Area Surcharge:')]]`);
+            if (regionalAreaCharge === regionalAreaFeeValue) {
+                console.log(`The Regional Area Surcharge we are getting as per the Requirement!!! Expected ${regionalAreaCharge} and the result ${regionalAreaFeeValue}`);
+                await this.getQuoteMessage(`.service-wrapper`);
+            } else {
+                throw new Error(`Regional Area Surcharge Mismatch! Expected ${regionalAreaCharge} but found ${regionalAreaFeeValue}`);
+            }
+        } else {
+            throw new Error(`Regional Area Surcharge not found. Expected [${regionalAreaCharge}] but found none.`);
+        }
+    }
+
 
     async validatingMHFeeST(manualHandlingFee: string): Promise<void>{
         const addtionalHandling = await this.locatingPopup(`//li[strong[contains(text(),'Add. Handling Charge:')]]`)

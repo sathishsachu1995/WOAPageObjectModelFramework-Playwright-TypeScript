@@ -9,8 +9,9 @@ import { TrackingHistoryPage } from "../Pages/TrackingHistoryPage";
 //import exportData from "../Test-data/exportPageRoadExpressTestData.json"
 //import exportData from "../Test-data/roadExpressTestData.json"
 //import exportData from "../Test-data/exportPageMaximumAllowedWOA.json";
-//import exportData from "../Test-data/exportPageCPChildAccount.json"               //For CP Standard Account
-import exportData from "../Test-data/exportPageMHFee.json"                 //For CP Child Account
+//import exportData from "../Test-data/exportPageCPChildAccount.json"               
+//import exportData from "../Test-data/exportPageMHFee.json"                 
+import exportData from "../Test-data/exportPageOverlengthFee.json"                 
 
 for(const exportPage of exportData){
 test.setTimeout(1200000)
@@ -69,7 +70,8 @@ test(`The testcase ID ${exportPage.testTitle}`,async ({page,context}) => {
     //await exportDomestic.gettingRatesOrErrorMessage()
     //await exportDomestic.validatingMHFeeST(exportPage.manualHandlingCharge)
     //await exportDomestic.validatingOversizeFeeST(exportPage.oversizeCharges,exportPage.manualHandlingCharge)
-    await exportDomestic.ancillaryChargesValidationTOLL(exportPage.manualHandlingCharge,exportPage.oversizeCharge)
+    //await exportDomestic.ancillaryChargesValidationTOLL(exportPage.manualHandlingCharge,exportPage.oversizeCharge)
+    await exportDomestic.ancillaryChargesValidationIntermodal(exportPage.overlengthFee)
     await exportDomestic.clickingOKButton()
     /*await exportDomestic.clickingNextButton()
     await exportDomestic.exportPageSpinner()

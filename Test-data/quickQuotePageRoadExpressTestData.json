@@ -890,7 +890,7 @@
     "mailTo": "IBPO.tester@worldoptions.com"
   },
   {
-    "testTitle": "TC0011 Testing Road Express Maximum Width 50CM Manual Handling should not charged - Single Piece Carton",
+    "testTitle": "TC0011 Testing Road Express Maximum Width 80CM Manual Handling should not charged - Single Piece Carton",
     "serviceType": "parcel",
     "serviceName": "Road Express",
     "packageType": "parcel",
@@ -949,7 +949,7 @@
     "fedEXASR": "No",
     "weight": 8,
     "length": "10",
-    "width": "50",
+    "width": "80",
     "height": "10",
     "count": 1,
     "remoteAreaCharge": "",
@@ -979,7 +979,7 @@
     "mailTo": "IBPO.tester@worldoptions.com"
   },
   {
-    "testTitle": "TC0012 Testing Road Express Maximum Width Exceeding of 51CM Manual Handling should be charged - Single Piece Carton",
+    "testTitle": "TC0012 Testing Road Express Maximum Width Exceeding of 81CM Manual Handling should be charged - Single Piece Carton",
     "serviceType": "parcel",
     "serviceName": "Road Express",
     "packageType": "parcel",
@@ -1038,7 +1038,7 @@
     "fedEXASR": "No",
     "weight": 8,
     "length": "10",
-    "width": "51",
+    "width": "81",
     "height": "10",
     "count": 1,
     "remoteAreaCharge": "",
@@ -1068,7 +1068,7 @@
     "mailTo": "IBPO.tester@worldoptions.com"
   },
   {
-    "testTitle": "TC0013 Testing Road Express Maximum Height 50CM Manual Handling should not charged - Single Piece Carton",
+    "testTitle": "TC0013 Testing Road Express Maximum Height 80CM Manual Handling should not charged - Single Piece Carton",
     "serviceType": "parcel",
     "serviceName": "Road Express",
     "packageType": "parcel",
@@ -1128,7 +1128,7 @@
     "weight": 8,
     "length": "10",
     "width": "10",
-    "height": "50",
+    "height": "80",
     "count": 1,
     "remoteAreaCharge": "",
     "tailGateCollectionCharge": "",
@@ -1157,7 +1157,7 @@
     "mailTo": "IBPO.tester@worldoptions.com"
   },
   {
-    "testTitle": "TC0014 Testing Road Express Maximum Height Exceeding of 51CM Manual Handling should be charged - Single Piece Carton",
+    "testTitle": "TC0014 Testing Road Express Maximum Height Exceeding of 81CM Manual Handling should be charged - Single Piece Carton",
     "serviceType": "parcel",
     "serviceName": "Road Express",
     "packageType": "parcel",
@@ -1217,7 +1217,7 @@
     "weight": 8,
     "length": "10",
     "width": "10",
-    "height": "51",
+    "height": "81",
     "count": 1,
     "remoteAreaCharge": "",
     "tailGateCollectionCharge": "",
@@ -2314,7 +2314,7 @@
     "mailTo": "IBPO.tester@worldoptions.com"
   },
   {
-    "testTitle": "TC0027 Testing Road Express Maximum Width 50CM Manual Handling should not charged - Multiple Piece Carton",
+    "testTitle": "TC0027 Testing Road Express Maximum Width 80CM Manual Handling should not charged - Multiple Piece Carton",
     "serviceType": "parcel",
     "serviceName": "Road Express",
     "packageType": "parcel",
@@ -2373,7 +2373,7 @@
     "fedEXASR": "No",
     "weight": 8,
     "length": "10",
-    "width": "50",
+    "width": "80",
     "height": "10",
     "count": 2,
     "remoteAreaCharge": "",
@@ -2403,7 +2403,7 @@
     "mailTo": "IBPO.tester@worldoptions.com"
   },
   {
-    "testTitle": "TC0028 Testing Road Express Maximum Width Exceeding of 51CM Manual Handling should be charged - Multiple Piece Carton",
+    "testTitle": "TC0028 Testing Road Express Maximum Width Exceeding of 81CM Manual Handling should be charged - Multiple Piece Carton",
     "serviceType": "parcel",
     "serviceName": "Road Express",
     "packageType": "parcel",
@@ -2462,7 +2462,7 @@
     "fedEXASR": "No",
     "weight": 8,
     "length": "10",
-    "width": "51",
+    "width": "81",
     "height": "10",
     "count": 2,
     "remoteAreaCharge": "",
@@ -2492,7 +2492,7 @@
     "mailTo": "IBPO.tester@worldoptions.com"
   },
   {
-    "testTitle": "TC0029 Testing Road Express Maximum Height 50CM Manual Handling should not charged - Multiple Piece Carton",
+    "testTitle": "TC0029 Testing Road Express Maximum Height 80CM Manual Handling should not charged - Multiple Piece Carton",
     "serviceType": "parcel",
     "serviceName": "Road Express",
     "packageType": "parcel",
@@ -2552,7 +2552,7 @@
     "weight": 8,
     "length": "10",
     "width": "10",
-    "height": "50",
+    "height": "80",
     "count": 3,
     "remoteAreaCharge": "",
     "tailGateCollectionCharge": "",
@@ -2581,7 +2581,7 @@
     "mailTo": "IBPO.tester@worldoptions.com"
   },
   {
-    "testTitle": "TC0030 Testing Road Express Maximum Height Exceeding of 51CM Manual Handling should be charged - Multiple Piece Carton",
+    "testTitle": "TC0030 Testing Road Express Maximum Height Exceeding of 81CM Manual Handling should be charged - Multiple Piece Carton",
     "serviceType": "parcel",
     "serviceName": "Road Express",
     "packageType": "parcel",
@@ -2641,7 +2641,7 @@
     "weight": 8,
     "length": "10",
     "width": "10",
-    "height": "51",
+    "height": "81",
     "count": 3,
     "remoteAreaCharge": "",
     "tailGateCollectionCharge": "",
@@ -3738,7 +3738,7 @@
     "mailTo": "IBPO.tester@worldoptions.com"
   },
   {
-    "testTitle": "TC0043 Testing Road Express Maximum Width 50CM Manual Handling should not charged - Single Piece Pallet",
+    "testTitle": "TC0043 Testing Road Express Maximum Width 80CM Manual Handling should not charged - Single Piece Pallet",
     "serviceType": "bulk",
     "serviceName": "Road Express",
     "packageType": "bulk",
@@ -3797,7 +3797,7 @@
     "fedEXASR": "No",
     "weight": 8,
     "length": "10",
-    "width": "50",
+    "width": "80",
     "height": "10",
     "count": 1,
     "remoteAreaCharge": "",
@@ -3827,7 +3827,7 @@
     "mailTo": "IBPO.tester@worldoptions.com"
   },
   {
-    "testTitle": "TC0044 Testing Road Express Maximum Width Exceeding of 51CM Manual Handling should be charged - Single Piece Pallet",
+    "testTitle": "TC0044 Testing Road Express Maximum Width Exceeding of 81CM Manual Handling should be charged - Single Piece Pallet",
     "serviceType": "bulk",
     "serviceName": "Road Express",
     "packageType": "bulk",
@@ -3886,7 +3886,7 @@
     "fedEXASR": "No",
     "weight": 8,
     "length": "10",
-    "width": "51",
+    "width": "81",
     "height": "10",
     "count": 1,
     "remoteAreaCharge": "",
@@ -3916,7 +3916,7 @@
     "mailTo": "IBPO.tester@worldoptions.com"
   },
   {
-    "testTitle": "TC0045 Testing Road Express Maximum Height 50CM Manual Handling should not charged - Single Piece Pallet",
+    "testTitle": "TC0045 Testing Road Express Maximum Height 80CM Manual Handling should not charged - Single Piece Pallet",
     "serviceType": "bulk",
     "serviceName": "Road Express",
     "packageType": "bulk",
@@ -3976,7 +3976,7 @@
     "weight": 8,
     "length": "10",
     "width": "10",
-    "height": "50",
+    "height": "80",
     "count": 1,
     "remoteAreaCharge": "",
     "tailGateCollectionCharge": "",
@@ -4005,7 +4005,7 @@
     "mailTo": "IBPO.tester@worldoptions.com"
   },
   {
-    "testTitle": "TC0046 Testing Road Express Maximum Height Exceeding of 51CM Manual Handling should be charged - Single Piece Pallet",
+    "testTitle": "TC0046 Testing Road Express Maximum Height Exceeding of 81CM Manual Handling should be charged - Single Piece Pallet",
     "serviceType": "bulk",
     "serviceName": "Road Express",
     "packageType": "bulk",
@@ -4065,7 +4065,7 @@
     "weight": 8,
     "length": "10",
     "width": "10",
-    "height": "51",
+    "height": "81",
     "count": 1,
     "remoteAreaCharge": "",
     "tailGateCollectionCharge": "",
@@ -5162,7 +5162,7 @@
     "mailTo": "IBPO.tester@worldoptions.com"
   },
   {
-    "testTitle": "TC0059 Testing Road Express Maximum Width 50CM Manual Handling should not charged - Multiple Piece Pallet",
+    "testTitle": "TC0059 Testing Road Express Maximum Width 80CM Manual Handling should not charged - Multiple Piece Pallet",
     "serviceType": "bulk",
     "serviceName": "Road Express",
     "packageType": "bulk",
@@ -5221,7 +5221,7 @@
     "fedEXASR": "No",
     "weight": 8,
     "length": "10",
-    "width": "50",
+    "width": "80",
     "height": "10",
     "count": 2,
     "remoteAreaCharge": "",
@@ -5251,7 +5251,7 @@
     "mailTo": "IBPO.tester@worldoptions.com"
   },
   {
-    "testTitle": "TC0060 Testing Road Express Maximum Width Exceeding of 51CM Manual Handling should be charged - Multiple Piece Pallet",
+    "testTitle": "TC0060 Testing Road Express Maximum Width Exceeding of 81CM Manual Handling should be charged - Multiple Piece Pallet",
     "serviceType": "bulk",
     "serviceName": "Road Express",
     "packageType": "bulk",
@@ -5310,7 +5310,7 @@
     "fedEXASR": "No",
     "weight": 8,
     "length": "10",
-    "width": "51",
+    "width": "81",
     "height": "10",
     "count": 2,
     "remoteAreaCharge": "",
@@ -5340,7 +5340,7 @@
     "mailTo": "IBPO.tester@worldoptions.com"
   },
   {
-    "testTitle": "TC0061 Testing Road Express Maximum Height 50CM Manual Handling should not charged - Multiple Piece Pallet",
+    "testTitle": "TC0061 Testing Road Express Maximum Height 80CM Manual Handling should not charged - Multiple Piece Pallet",
     "serviceType": "bulk",
     "serviceName": "Road Express",
     "packageType": "bulk",
@@ -5400,7 +5400,7 @@
     "weight": 8,
     "length": "10",
     "width": "10",
-    "height": "50",
+    "height": "80",
     "count": 3,
     "remoteAreaCharge": "",
     "tailGateCollectionCharge": "",
@@ -5429,7 +5429,7 @@
     "mailTo": "IBPO.tester@worldoptions.com"
   },
   {
-    "testTitle": "TC0062 Testing Road Express Maximum Height Exceeding of 51CM Manual Handling should be charged - Multiple Piece Pallet",
+    "testTitle": "TC0062 Testing Road Express Maximum Height Exceeding of 81CM Manual Handling should be charged - Multiple Piece Pallet",
     "serviceType": "bulk",
     "serviceName": "Road Express",
     "packageType": "bulk",
@@ -5489,7 +5489,7 @@
     "weight": 8,
     "length": "10",
     "width": "10",
-    "height": "51",
+    "height": "81",
     "count": 3,
     "remoteAreaCharge": "",
     "tailGateCollectionCharge": "",

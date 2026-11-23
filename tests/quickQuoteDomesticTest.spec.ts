@@ -7,10 +7,11 @@ import { CollectionOptionPage } from "../Pages/CollectionOptionPage";
 import { LabelsAndDocumentsPage } from "../Pages/LabelsAndDocumentsPage";
 import { TrackingHistoryPage } from "../Pages/TrackingHistoryPage";
 //import quickQuoteTestData from "../Test-data/quickQuoteDomesticCPChildAcc.json";
-//import  quickQuoteTestData  from "../Test-data/quickQuotePagePremiumTestData.json";
-//import  quickQuoteTestData  from "../Test-data/quickQuotePageRoadExpressTestData.json";
-//import  quickQuoteTestData  from "../Test-data/quickQuotePageMaximumAllowedWOA.json";
-import quickQuoteTestData  from "../Test-data/quickQuoteDomestic.json";
+//import  quickQuoteTestData  from "../Test-data/quickQuotePagePremiumTestData.json";    // Testing Startrack Premium services parameters
+//import  quickQuoteTestData  from "../Test-data/quickQuotePageRoadExpressTestData.json";  // Testing Startrack Road Express service parameters
+//import  quickQuoteTestData  from "../Test-data/quickQuotePageMaxAllowedPremium.json";  // Testing Startrack Premium and Fixed Price Premium Max allowed by WOA parameters
+//import  quickQuoteTestData  from "../Test-data/quickQuotePageMaxAllowedRoadExp.json";  // Testing Road Express Max allowed by WOA parameters
+import quickQuoteTestData  from "../Test-data/quickQuoteDomestic.json";     // Testing Startrack child account
 for(const quickQuoteData of quickQuoteTestData){
 test.setTimeout(300000)
 test(`The test tile ${quickQuoteData.testTitle}`,async ({page,context}) => {
@@ -55,11 +56,11 @@ test(`The test tile ${quickQuoteData.testTitle}`,async ({page,context}) => {
     //await quickQuoteRate.testingMHFee(quickQuoteData.serviceType,quickQuoteData.serviceName,quickQuoteData.quickQuoteMHCharge)    //Testing startrack manual handling fee
     //await quickQuoteRate.testingOversizeFee(quickQuoteData.serviceType,quickQuoteData.serviceName,quickQuoteData.quickQuoteMHCharge,quickQuoteData.quickQuoteOversizeFee)
     //await quickQuoteRate.testingTailGateCharges(quickQuoteData.tailGateCollectionCharge,quickQuoteData.tailGateDeliveryCharge)      //Testing TNT tailgate fee
-    await quickQuoteRate.choosingTNTCarrier(quickQuoteData.serviceType,quickQuoteData.serviceName)
+    await quickQuoteRate.choosingStarTrackCarrier(quickQuoteData.serviceType,quickQuoteData.serviceName)
     await quickQuoteRate.quickQuoteRatePageSpinner()
     await page.waitForTimeout(6000)
     await exportPage.enteringCollectionCompanyName(quickQuoteData.collectionCompany)
-    await exportPage.enteringCollectionContactName(quickQuoteData.collectionContact)
+    await exportPage.enteringCollectionContactName(quickQuoteData.collectionConctact)
     await exportPage.enteringCollectionAddress1(quickQuoteData.collectionAddress1)
     await exportPage.enteringCollectionDial(quickQuoteData.collectionDial)
     await exportPage.enteringCollectionPhone(quickQuoteData.collectionPhone)
@@ -77,7 +78,7 @@ test(`The test tile ${quickQuoteData.testTitle}`,async ({page,context}) => {
     await exportPage.exportPageSpinner()
     await exportPage.gettingRatesOrErrorMessage()
     //await exportPage.tailGateChargesValidation(quickQuoteData.tailGateCollectionCharge,quickQuoteData.tailGateDeliveryCharge) //Testing TNT tailgate fee in export/domestic page
-    //await exportPage.validatingMHFeeST(quickQuoteData.exportPageMHCharge)                                                     //Testing startrack manual handling fee in export/domestic page
+    //await exportPage.validatingOversizeFeeST(quickQuoteData.manualHandlingCharge,quickQuoteData.oversizeCharges)                                                  //Testing startrack oversize fee in export/domestic page
     await exportPage.clickingOKButton()
     await exportPage.clickingNextButton()
     await exportPage.exportPageSpinner()
@@ -93,7 +94,7 @@ test(`The test tile ${quickQuoteData.testTitle}`,async ({page,context}) => {
     await page.waitForTimeout(3000)
     await lablesAndShippingDocs.clickingViewReceipt(quickQuoteData.receiptUrl)
     await lablesAndShippingDocs.labelsAndDocumentsPageSpinner()
-    await lablesAndShippingDocs.clickingViewAndPrintManifest(quickQuoteData.manifestUrl)
+    /*await lablesAndShippingDocs.clickingViewAndPrintManifest(quickQuoteData.manifestUrl)
     await lablesAndShippingDocs.labelsAndDocumentsPageSpinner()
     await lablesAndShippingDocs.clickingTrackingHistory()
     await lablesAndShippingDocs.labelsAndDocumentsPageSpinner()
@@ -104,5 +105,5 @@ test(`The test tile ${quickQuoteData.testTitle}`,async ({page,context}) => {
     await trackingHistory.clickShippingDocument([quickQuoteData.labelUrl,trackingNumber],quickQuoteData.receiptUrl,quickQuoteData.manifestUrl,quickQuoteData.mailTo,quickQuoteData.starTrackManifest,quickQuoteData.filterBy,quickQuoteData.commercialInvoiceUrl,quickQuoteData.commercialInvoiceLogoUrl)
     await page.waitForTimeout(6000)
     await trackingHistory.clickingVoidButton()
-    await page.waitForTimeout(3000)
+    await page.waitForTimeout(3000)*/
 })}

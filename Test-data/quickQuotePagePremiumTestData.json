@@ -120,7 +120,7 @@
     "mailTo": "IBPO.tester@worldoptions.com"
   },
   {
-    "testTitle": "TC0003 Testing Premium Air Freight Maximum Width 55CM Manual Handling should not charged - Single Piece Carton",
+    "testTitle": "TC0003 Testing Premium Air Freight Maximum Width 90CM Manual Handling should not charged - Single Piece Carton",
     "serviceType": "parcel",
     "serviceName": "Premium Air Freight",
     "packageType": "parcel",
@@ -146,7 +146,7 @@
     "FedExISR": "No",
     "weight": 8,
     "length": "10",
-    "width": "55",
+    "width": "90",
     "height": "10",
     "count": 1,
     "quickQuoteMHCharge":"Add. Handling",
@@ -180,7 +180,7 @@
     "mailTo": "IBPO.tester@worldoptions.com"
   },
   {
-    "testTitle": "TC0004 Testing Premium Air Freight Maximum Width Exceeding of 56CM Manual Handling should be charged - Single Piece Carton",
+    "testTitle": "TC0004 Testing Premium Air Freight Maximum Width Exceeding of 91CM Manual Handling should be charged - Single Piece Carton",
     "serviceType": "parcel",
     "serviceName": "Premium Air Freight",
     "packageType": "parcel",
@@ -206,7 +206,7 @@
     "FedExISR": "No",
     "weight": 8,
     "length": "10",
-    "width": "56",
+    "width": "91",
     "height": "10",
     "count": 1,
     "quickQuoteMHCharge":"Add. Handling",
@@ -240,7 +240,7 @@
     "mailTo": "IBPO.tester@worldoptions.com"
   },
   {
-    "testTitle": "TC0005 Testing Premium Air Freight Maximum Height 55CM Manual Handling should not charged - Single Piece Carton",
+    "testTitle": "TC0005 Testing Premium Air Freight Maximum Height 90CM Manual Handling should not charged - Single Piece Carton",
     "serviceType": "parcel",
     "serviceName": "Premium Air Freight",
     "packageType": "parcel",
@@ -267,7 +267,7 @@
     "weight": 8,
     "length": "10",
     "width": "10",
-    "height": "55",
+    "height": "90",
     "count": 1,
     "quickQuoteMHCharge":"Add. Handling",
     "exportPageMHCharge":"Add. Handling Charge: $14.00",
@@ -300,7 +300,7 @@
     "mailTo": "IBPO.tester@worldoptions.com"
   },
   {
-    "testTitle": "TC0006 Testing Premium Air Freight Maximum Height Exceeding of 56CM Manual Handling should be charged - Single Piece Carton",
+    "testTitle": "TC0006 Testing Premium Air Freight Maximum Height Exceeding of 91CM Manual Handling should be charged - Single Piece Carton",
     "serviceType": "parcel",
     "serviceName": "Premium Air Freight",
     "packageType": "parcel",
@@ -327,7 +327,7 @@
     "weight": 8,
     "length": "10",
     "width": "10",
-    "height": "56",
+    "height": "91",
     "count": 1,
     "quickQuoteMHCharge":"Add. Handling",
     "exportPageMHCharge":"Add. Handling Charge: $14.00",
@@ -601,7 +601,7 @@
     "mailTo": "IBPO.tester@worldoptions.com"
   },
   {
-    "testTitle": "TC0011 Testing Premium Air Freight Maximum Width 55CM Manual Handling should not charged - Multiple Piece Carton",
+    "testTitle": "TC0011 Testing Premium Air Freight Maximum Width 90CM Manual Handling should not charged - Multiple Piece Carton",
     "serviceType": "parcel",
     "serviceName": "Premium Air Freight",
     "packageType": "parcel",
@@ -627,7 +627,7 @@
     "FedExISR": "No",
     "weight": 8,
     "length": "10",
-    "width": "55",
+    "width": "90",
     "height": "10",
     "count": 2,
     "quickQuoteMHCharge":"Add. Handling",
@@ -661,7 +661,7 @@
     "mailTo": "IBPO.tester@worldoptions.com"
   },
   {
-    "testTitle": "TC0012 Testing Premium Air Freight Maximum Width Exceeding of 56CM Manual Handling should be charged - Multiple Piece Carton",
+    "testTitle": "TC0012 Testing Premium Air Freight Maximum Width Exceeding of 91CM Manual Handling should be charged - Multiple Piece Carton",
     "serviceType": "parcel",
     "serviceName": "Premium Air Freight",
     "packageType": "parcel",
@@ -687,7 +687,7 @@
     "FedExISR": "No",
     "weight": 8,
     "length": "10",
-    "width": "56",
+    "width": "91",
     "height": "10",
     "count": 2,
     "quickQuoteMHCharge":"Add. Handling",
@@ -721,7 +721,7 @@
     "mailTo": "IBPO.tester@worldoptions.com"
   },
   {
-    "testTitle": "TC0013 Testing Premium Air Freight Maximum Height 55CM Manual Handling should not charged - Multiple Piece Carton",
+    "testTitle": "TC0013 Testing Premium Air Freight Maximum Height 90CM Manual Handling should not charged - Multiple Piece Carton",
     "serviceType": "parcel",
     "serviceName": "Premium Air Freight",
     "packageType": "parcel",
@@ -748,7 +748,7 @@
     "weight": 8,
     "length": "10",
     "width": "10",
-    "height": "55",
+    "height": "90",
     "count": 3,
     "quickQuoteMHCharge":"Add. Handling",
     "exportPageMHCharge":"Add. Handling Charge: $42.00",
@@ -781,7 +781,7 @@
     "mailTo": "IBPO.tester@worldoptions.com"
   },
   {
-    "testTitle": "TC0014 Testing Premium Air Freight Maximum Height Exceeding of 56CM Manual Handling should be charged - Multiple Piece Carton",
+    "testTitle": "TC0014 Testing Premium Air Freight Maximum Height Exceeding of 91CM Manual Handling should be charged - Multiple Piece Carton",
     "serviceType": "parcel",
     "serviceName": "Premium Air Freight",
     "packageType": "parcel",
@@ -808,7 +808,7 @@
     "weight": 8,
     "length": "10",
     "width": "10",
-    "height": "56",
+    "height": "91",
     "count": 3,
     "quickQuoteMHCharge":"Add. Handling",
     "exportPageMHCharge":"Add. Handling Charge: $42.00",
@@ -1081,7 +1081,7 @@
     "mailTo": "IBPO.tester@worldoptions.com"
   },
   {
-    "testTitle": "TC0019 Testing Premium Air Freight Maximum Width 55CM Manual Handling should not charged - Single Piece Pallet",
+    "testTitle": "TC0019 Testing Premium Air Freight Maximum Width 90CM Manual Handling should not charged - Single Piece Pallet",
     "serviceType": "bulk",
     "serviceName": "Premium Air Freight",
     "packageType": "bulk",
@@ -1107,7 +1107,7 @@
     "FedExISR": "No",
     "weight": 8,
     "length": "10",
-    "width": "55",
+    "width": "90",
     "height": "10",
     "count": 1,
     "quickQuoteMHCharge":"Add. Handling",
@@ -1141,7 +1141,7 @@
     "mailTo": "IBPO.tester@worldoptions.com"
   },
   {
-    "testTitle": "TC0020 Testing Premium Air Freight Maximum Width Exceeding of 56CM Manual Handling should be charged - Single Piece Pallet",
+    "testTitle": "TC0020 Testing Premium Air Freight Maximum Width Exceeding of 91CM Manual Handling should be charged - Single Piece Pallet",
     "serviceType": "bulk",
     "serviceName": "Premium Air Freight",
     "packageType": "bulk",
@@ -1167,7 +1167,7 @@
     "FedExISR": "No",
     "weight": 8,
     "length": "10",
-    "width": "56",
+    "width": "91",
     "height": "10",
     "count": 1,
     "quickQuoteMHCharge":"Add. Handling",
@@ -1201,7 +1201,7 @@
     "mailTo": "IBPO.tester@worldoptions.com"
   },
   {
-    "testTitle": "TC0021 Testing Premium Air Freight Maximum Height 55CM Manual Handling should not charged - Single Piece Pallet",
+    "testTitle": "TC0021 Testing Premium Air Freight Maximum Height 90CM Manual Handling should not charged - Single Piece Pallet",
     "serviceType": "bulk",
     "serviceName": "Premium Air Freight",
     "packageType": "bulk",
@@ -1228,7 +1228,7 @@
     "weight": 8,
     "length": "10",
     "width": "10",
-    "height": "55",
+    "height": "90",
     "count": 1,
     "quickQuoteMHCharge":"Add. Handling",
     "exportPageMHCharge":"Add. Handling Charge: $14.00",
@@ -1261,7 +1261,7 @@
     "mailTo": "IBPO.tester@worldoptions.com"
   },
   {
-    "testTitle": "TC0022 Testing Premium Air Freight Maximum Height Exceeding of 56CM Manual Handling should be charged - Single Piece Pallet",
+    "testTitle": "TC0022 Testing Premium Air Freight Maximum Height Exceeding of 91CM Manual Handling should be charged - Single Piece Pallet",
     "serviceType": "bulk",
     "serviceName": "Premium Air Freight",
     "packageType": "bulk",
@@ -1288,7 +1288,7 @@
     "weight": 8,
     "length": "10",
     "width": "10",
-    "height": "56",
+    "height": "91",
     "count": 1,
     "quickQuoteMHCharge":"Add. Handling",
     "exportPageMHCharge":"Add. Handling Charge: $14.00",
@@ -1562,7 +1562,7 @@
     "mailTo": "IBPO.tester@worldoptions.com"
   },
   {
-    "testTitle": "TC0027 Testing Premium Air Freight Maximum Width 55CM Manual Handling should not charged - Multiple Piece Pallet",
+    "testTitle": "TC0027 Testing Premium Air Freight Maximum Width 90CM Manual Handling should not charged - Multiple Piece Pallet",
     "serviceType": "bulk",
     "serviceName": "Premium Air Freight",
     "packageType": "bulk",
@@ -1588,7 +1588,7 @@
     "FedExISR": "No",
     "weight": 8,
     "length": "10",
-    "width": "55",
+    "width": "90",
     "height": "10",
     "count": 2,
     "quickQuoteMHCharge":"Add. Handling",
@@ -1622,7 +1622,7 @@
     "mailTo": "IBPO.tester@worldoptions.com"
   },
   {
-    "testTitle": "TC0028 Testing Premium Air Freight Maximum Width Exceeding of 56CM Manual Handling should be charged - Multiple Piece Pallet",
+    "testTitle": "TC0028 Testing Premium Air Freight Maximum Width Exceeding of 91CM Manual Handling should be charged - Multiple Piece Pallet",
     "serviceType": "bulk",
     "serviceName": "Premium Air Freight",
     "packageType": "bulk",
@@ -1648,7 +1648,7 @@
     "FedExISR": "No",
     "weight": 8,
     "length": "10",
-    "width": "56",
+    "width": "91",
     "height": "10",
     "count": 2,
     "quickQuoteMHCharge":"Add. Handling",
@@ -1682,7 +1682,7 @@
     "mailTo": "IBPO.tester@worldoptions.com"
   },
   {
-    "testTitle": "TC0029 Testing Premium Air Freight Maximum Height 55CM Manual Handling should not charged - Multiple Piece Pallet",
+    "testTitle": "TC0029 Testing Premium Air Freight Maximum Height 90CM Manual Handling should not charged - Multiple Piece Pallet",
     "serviceType": "bulk",
     "serviceName": "Premium Air Freight",
     "packageType": "bulk",
@@ -1709,7 +1709,7 @@
     "weight": 8,
     "length": "10",
     "width": "10",
-    "height": "55",
+    "height": "90",
     "count": 3,
     "quickQuoteMHCharge":"Add. Handling",
     "exportPageMHCharge":"Add. Handling Charge: $42.00",
@@ -1742,7 +1742,7 @@
     "mailTo": "IBPO.tester@worldoptions.com"
   },
   {
-    "testTitle": "TC0030 Testing Premium Air Freight Maximum Height Exceeding of 56CM Manual Handling should be charged - Multiple Piece Pallet",
+    "testTitle": "TC0030 Testing Premium Air Freight Maximum Height Exceeding of 91CM Manual Handling should be charged - Multiple Piece Pallet",
     "serviceType": "bulk",
     "serviceName": "Premium Air Freight",
     "packageType": "bulk",
@@ -1769,7 +1769,7 @@
     "weight": 8,
     "length": "10",
     "width": "10",
-    "height": "56",
+    "height": "91",
     "count": 3,
     "quickQuoteMHCharge":"Add. Handling",
     "exportPageMHCharge":"Add. Handling Charge: $42.00",
@@ -2042,7 +2042,7 @@
     "mailTo": "IBPO.tester@worldoptions.com"
   },
   {
-    "testTitle": "TC0035 Testing Fixed Price Premium Maximum Width 55CM Manual Handling should not charged - Single Piece Carton",
+    "testTitle": "TC0035 Testing Fixed Price Premium Maximum Width 90CM Manual Handling should not charged - Single Piece Carton",
     "serviceType": "parcel",
     "serviceName": "Fixed Price Premium",
     "packageType": "parcel",
@@ -2068,7 +2068,7 @@
     "FedExISR": "No",
     "weight": 8,
     "length": "10",
-    "width": "55",
+    "width": "90",
     "height": "10",
     "count": 1,
     "quickQuoteMHCharge":"Add. Handling",
@@ -2102,7 +2102,7 @@
     "mailTo": "IBPO.tester@worldoptions.com"
   },
   {
-    "testTitle": "TC0036 Testing Fixed Price Premium Maximum Width Exceeding of 56CM Manual Handling should be charged - Single Piece Carton",
+    "testTitle": "TC0036 Testing Fixed Price Premium Maximum Width Exceeding of 91CM Manual Handling should be charged - Single Piece Carton",
     "serviceType": "parcel",
     "serviceName": "Fixed Price Premium",
     "packageType": "parcel",
@@ -2128,7 +2128,7 @@
     "FedExISR": "No",
     "weight": 8,
     "length": "10",
-    "width": "56",
+    "width": "91",
     "height": "10",
     "count": 1,
     "quickQuoteMHCharge":"Add. Handling",
@@ -2162,7 +2162,7 @@
     "mailTo": "IBPO.tester@worldoptions.com"
   },
   {
-    "testTitle": "TC0037 Testing Fixed Price Premium Maximum Height 55CM Manual Handling should not charged - Single Piece Carton",
+    "testTitle": "TC0037 Testing Fixed Price Premium Maximum Height 90CM Manual Handling should not charged - Single Piece Carton",
     "serviceType": "parcel",
     "serviceName": "Fixed Price Premium",
     "packageType": "parcel",
@@ -2189,7 +2189,7 @@
     "weight": 8,
     "length": "10",
     "width": "10",
-    "height": "55",
+    "height": "90",
     "count": 1,
     "quickQuoteMHCharge":"Add. Handling",
     "exportPageMHCharge":"Add. Handling Charge: $14.00",
@@ -2222,7 +2222,7 @@
     "mailTo": "IBPO.tester@worldoptions.com"
   },
   {
-    "testTitle": "TC0038 Testing Fixed Price Premium Maximum Height Exceeding of 56CM Manual Handling should be charged - Single Piece Carton",
+    "testTitle": "TC0038 Testing Fixed Price Premium Maximum Height Exceeding of 91CM Manual Handling should be charged - Single Piece Carton",
     "serviceType": "parcel",
     "serviceName": "Fixed Price Premium",
     "packageType": "parcel",
@@ -2249,7 +2249,7 @@
     "weight": 8,
     "length": "10",
     "width": "10",
-    "height": "56",
+    "height": "91",
     "count": 1,
     "quickQuoteMHCharge":"Add. Handling",
     "exportPageMHCharge":"Add. Handling Charge: $14.00",
@@ -2523,7 +2523,7 @@
     "mailTo": "IBPO.tester@worldoptions.com"
   },
   {
-    "testTitle": "TC0043 Testing Fixed Price Premium Maximum Width 55CM Manual Handling should not charged - Multiple Piece Carton",
+    "testTitle": "TC0043 Testing Fixed Price Premium Maximum Width 90CM Manual Handling should not charged - Multiple Piece Carton",
     "serviceType": "parcel",
     "serviceName": "Fixed Price Premium",
     "packageType": "parcel",
@@ -2549,7 +2549,7 @@
     "FedExISR": "No",
     "weight": 8,
     "length": "10",
-    "width": "55",
+    "width": "90",
     "height": "10",
     "count": 2,
     "quickQuoteMHCharge":"Add. Handling",
@@ -2583,7 +2583,7 @@
     "mailTo": "IBPO.tester@worldoptions.com"
   },
   {
-    "testTitle": "TC0044 Testing Fixed Price Premium Maximum Width Exceeding of 56CM Manual Handling should be charged - Multiple Piece Carton",
+    "testTitle": "TC0044 Testing Fixed Price Premium Maximum Width Exceeding of 91CM Manual Handling should be charged - Multiple Piece Carton",
     "serviceType": "parcel",
     "serviceName": "Fixed Price Premium",
     "packageType": "parcel",
@@ -2609,7 +2609,7 @@
     "FedExISR": "No",
     "weight": 8,
     "length": "10",
-    "width": "56",
+    "width": "91",
     "height": "10",
     "count": 2,
     "quickQuoteMHCharge":"Add. Handling",
@@ -2643,7 +2643,7 @@
     "mailTo": "IBPO.tester@worldoptions.com"
   },
   {
-    "testTitle": "TC0045 Testing Fixed Price Premium Maximum Height 55CM Manual Handling should not charged - Multiple Piece Carton",
+    "testTitle": "TC0045 Testing Fixed Price Premium Maximum Height 90CM Manual Handling should not charged - Multiple Piece Carton",
     "serviceType": "parcel",
     "serviceName": "Fixed Price Premium",
     "packageType": "parcel",
@@ -2670,7 +2670,7 @@
     "weight": 8,
     "length": "10",
     "width": "10",
-    "height": "55",
+    "height": "90",
     "count": 3,
     "quickQuoteMHCharge":"Add. Handling",
     "exportPageMHCharge":"Add. Handling Charge: $42.00",
@@ -2703,7 +2703,7 @@
     "mailTo": "IBPO.tester@worldoptions.com"
   },
   {
-    "testTitle": "TC0046 Testing Fixed Price Premium Maximum Height Exceeding of 56CM Manual Handling should be charged - Multiple Piece Carton",
+    "testTitle": "TC0046 Testing Fixed Price Premium Maximum Height Exceeding of 91CM Manual Handling should be charged - Multiple Piece Carton",
     "serviceType": "parcel",
     "serviceName": "Fixed Price Premium",
     "packageType": "parcel",
@@ -2730,7 +2730,7 @@
     "weight": 8,
     "length": "10",
     "width": "10",
-    "height": "56",
+    "height": "91",
     "count": 3,
     "quickQuoteMHCharge":"Add. Handling",
     "exportPageMHCharge":"Add. Handling Charge: $42.00",
@@ -3003,7 +3003,7 @@
     "mailTo": "IBPO.tester@worldoptions.com"
   },
   {
-    "testTitle": "TC0051 Testing Fixed Price Premium Maximum Width 55CM Manual Handling should not charged - Single Piece Pallet",
+    "testTitle": "TC0051 Testing Fixed Price Premium Maximum Width 90CM Manual Handling should not charged - Single Piece Pallet",
     "serviceType": "bulk",
     "serviceName": "Fixed Price Premium",
     "packageType": "bulk",
@@ -3029,7 +3029,7 @@
     "FedExISR": "No",
     "weight": 8,
     "length": "10",
-    "width": "55",
+    "width": "90",
     "height": "10",
     "count": 1,
     "quickQuoteMHCharge":"Add. Handling",
@@ -3063,7 +3063,7 @@
     "mailTo": "IBPO.tester@worldoptions.com"
   },
   {
-    "testTitle": "TC0052 Testing Fixed Price Premium Maximum Width Exceeding of 56CM Manual Handling should be charged - Single Piece Pallet",
+    "testTitle": "TC0052 Testing Fixed Price Premium Maximum Width Exceeding of 91CM Manual Handling should be charged - Single Piece Pallet",
     "serviceType": "bulk",
     "serviceName": "Fixed Price Premium",
     "packageType": "bulk",
@@ -3089,7 +3089,7 @@
     "FedExISR": "No",
     "weight": 8,
     "length": "10",
-    "width": "56",
+    "width": "91",
     "height": "10",
     "count": 1,
     "quickQuoteMHCharge":"Add. Handling",
@@ -3123,7 +3123,7 @@
     "mailTo": "IBPO.tester@worldoptions.com"
   },
   {
-    "testTitle": "TC0053 Testing Fixed Price Premium Maximum Height 55CM Manual Handling should not charged - Single Piece Pallet",
+    "testTitle": "TC0053 Testing Fixed Price Premium Maximum Height 90CM Manual Handling should not charged - Single Piece Pallet",
     "serviceType": "bulk",
     "serviceName": "Fixed Price Premium",
     "packageType": "bulk",
@@ -3150,7 +3150,7 @@
     "weight": 8,
     "length": "10",
     "width": "10",
-    "height": "55",
+    "height": "90",
     "count": 1,
     "quickQuoteMHCharge":"Add. Handling",
     "exportPageMHCharge":"Add. Handling Charge: $14.00",
@@ -3183,7 +3183,7 @@
     "mailTo": "IBPO.tester@worldoptions.com"
   },
   {
-    "testTitle": "TC0054 Testing Fixed Price Premium Maximum Height Exceeding of 56CM Manual Handling should be charged - Single Piece Pallet",
+    "testTitle": "TC0054 Testing Fixed Price Premium Maximum Height Exceeding of 91CM Manual Handling should be charged - Single Piece Pallet",
     "serviceType": "bulk",
     "serviceName": "Fixed Price Premium",
     "packageType": "bulk",
@@ -3210,7 +3210,7 @@
     "weight": 8,
     "length": "10",
     "width": "10",
-    "height": "56",
+    "height": "91",
     "count": 1,
     "quickQuoteMHCharge":"Add. Handling",
     "exportPageMHCharge":"Add. Handling Charge: $14.00",
@@ -3484,7 +3484,7 @@
     "mailTo": "IBPO.tester@worldoptions.com"
   },
   {
-    "testTitle": "TC0059 Testing Fixed Price Premium Maximum Width 55CM Manual Handling should not charged - Multiple Piece Pallet",
+    "testTitle": "TC0059 Testing Fixed Price Premium Maximum Width 90CM Manual Handling should not charged - Multiple Piece Pallet",
     "serviceType": "bulk",
     "serviceName": "Fixed Price Premium",
     "packageType": "bulk",
@@ -3510,7 +3510,7 @@
     "FedExISR": "No",
     "weight": 8,
     "length": "10",
-    "width": "55",
+    "width": "90",
     "height": "10",
     "count": 2,
     "quickQuoteMHCharge":"Add. Handling",
@@ -3544,7 +3544,7 @@
     "mailTo": "IBPO.tester@worldoptions.com"
   },
   {
-    "testTitle": "TC0060 Testing Fixed Price Premium Maximum Width Exceeding of 56CM Manual Handling should be charged - Multiple Piece Pallet",
+    "testTitle": "TC0060 Testing Fixed Price Premium Maximum Width Exceeding of 91CM Manual Handling should be charged - Multiple Piece Pallet",
     "serviceType": "bulk",
     "serviceName": "Fixed Price Premium",
     "packageType": "bulk",
@@ -3570,7 +3570,7 @@
     "FedExISR": "No",
     "weight": 8,
     "length": "10",
-    "width": "56",
+    "width": "91",
     "height": "10",
     "count": 2,
     "quickQuoteMHCharge":"Add. Handling",
@@ -3604,7 +3604,7 @@
     "mailTo": "IBPO.tester@worldoptions.com"
   },
   {
-    "testTitle": "TC0061 Testing Fixed Price Premium Maximum Height 55CM Manual Handling should not charged - Multiple Piece Pallet",
+    "testTitle": "TC0061 Testing Fixed Price Premium Maximum Height 90CM Manual Handling should not charged - Multiple Piece Pallet",
     "serviceType": "bulk",
     "serviceName": "Fixed Price Premium",
     "packageType": "bulk",
@@ -3631,7 +3631,7 @@
     "weight": 8,
     "length": "10",
     "width": "10",
-    "height": "55",
+    "height": "90",
     "count": 3,
     "quickQuoteMHCharge":"Add. Handling",
     "exportPageMHCharge":"Add. Handling Charge: $42.00",
@@ -3664,7 +3664,7 @@
     "mailTo": "IBPO.tester@worldoptions.com"
   },
   {
-    "testTitle": "TC0062 Testing Fixed Price Premium Maximum Height Exceeding of 56CM Manual Handling should be charged - Multiple Piece Pallet",
+    "testTitle": "TC0062 Testing Fixed Price Premium Maximum Height Exceeding of 91CM Manual Handling should be charged - Multiple Piece Pallet",
     "serviceType": "bulk",
     "serviceName": "Fixed Price Premium",
     "packageType": "bulk",
@@ -3691,7 +3691,7 @@
     "weight": 8,
     "length": "10",
     "width": "10",
-    "height": "56",
+    "height": "91",
     "count": 3,
     "quickQuoteMHCharge":"Add. Handling",
     "exportPageMHCharge":"Add. Handling Charge: $42.00",
