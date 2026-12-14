@@ -95,19 +95,24 @@ export default defineConfig({
 
     /*{
       name: 'firefox',
-      use: { ...devices['Desktop Firefox'],
+      use: { ...devices['Desktop Firefox'], channel: 'firefox',
       launchOptions: {
-        slowMo: 1000,
+        slowMo: 800,
         args: ["--start-maximized", "--disable-web-security",]
 
       }
       },
     },
 
-    /*{
+    {
       name: 'webkit',
-      use: { ...devices['Desktop Safari'] },
-    },
+      use: { ...devices['Desktop Safari'],
+      launchOptions: {
+        slowMo: 800,
+        args: ["--start-maximized", "--disable-web-security",]
+      } 
+      },
+    },*/
 
     /* Test against mobile viewports. */
     // {
